@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Within, Between and at the Edges &middot; Proofs &middot; Potential Space</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="proofs.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<main class="wide proofs">
+  <header>
+    <p class="kicker"><a href="../">potentialspace.ai</a> &middot; <a href="./">Proofs</a></p>
+    <h1>Within, Between and at the Edges</h1>
+    <p class="lede">The formal sections of the preprint, without figures.</p>
+    <p class="by">Alexander Sabine. Published as a preprint. <a href="https://doi.org/10.5281/zenodo.25733033">doi.org/10.5281/zenodo.25733033</a></p>
+  </header>
+  <section class="status-box">
+    <p class="status"><span>Proof written</span><span>Checked by computer</span><span>Read independently</span></p>
+    <p>Each numbered result on this page has a written proof, has been checked by computer on small cases, and has been read line by line by an independent reader. The reader's notes are <a href="#reading">at the foot of the page</a>. Numbers on this page may differ from those in the PDF. The names are the same.</p>
+  </section>
+  <article>
+<h2 id="model-and-definitions">Model and definitions</h2>
+<div class="definition">
+<p><strong>Definition 1</strong> (Lines, moves and routes). A
+<em>line</em> of <span class="math inline">n</span> elements is a
+permutation <span class="math inline">p=(p_1,\dots,p_n)</span> of <span
+class="math inline">\{1,\dots,n\}</span>. A <em>move</em> at position
+<span class="math inline">i</span> is allowed when <span
+class="math inline">p_i&gt;p_{i+1}</span> and exchanges the two. The
+sorted line is <span class="math inline">e=(1,\dots,n)</span> and the
+reversed line is <span class="math inline">w_0=(n,\dots,1)</span>. A
+<em>route</em> from a start <span class="math inline">w</span> is a
+sequence <span class="math inline">w=q_0,q_1,\dots,q_L=e</span> in which
+each <span class="math inline">q_{k+1}</span> follows from <span
+class="math inline">q_k</span> by one move. <span
+class="math inline">N(w)</span> is the number of routes from <span
+class="math inline">w</span>, and <span class="math inline">N(w\to
+q)</span> the number of move sequences from <span
+class="math inline">w</span> to <span class="math inline">q</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 2</strong> (Rulers). The <em>global ruler</em> is
+<span class="math inline">\mathop{\mathrm{Inv}}(p)=\#\{(i,j)\mid
+i&lt;j,\ p_i&gt;p_j\}</span>, the number of all pairs out of order. The
+<em>local ruler</em> is <span
+class="math inline">\mathop{\mathrm{Des}}(p)=\#\{i\mid
+p_i&gt;p_{i+1}\}</span>, the number of neighbours out of order. For
+<span class="math inline">1\le h\le n-1</span> the <em>window ruler</em>
+<span class="math inline">D_h(p)</span> counts pairs of positions at
+most <span class="math inline">h</span> apart whose values are out of
+order, so <span class="math inline">D_1=\mathop{\mathrm{Des}}</span> and
+<span class="math inline">D_{n-1}=\mathop{\mathrm{Inv}}</span>. The
+<em>value ruler</em> is <span
+class="math inline">\mathop{\mathrm{iDes}}(p)=\mathop{\mathrm{Des}}(p^{-1})</span>,
+the number of <span class="math inline">i</span> such that <span
+class="math inline">i+1</span> stands somewhere to the left of <span
+class="math inline">i</span>. In the figures the global ruler is called
+the Eagle’s, since it sees every pair at once, and the local ruler the
+Mole’s, since it sees only neighbours.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 3</strong> (Trace, travel and Surplus). The trace
+of a route on a ruler <span class="math inline">f</span> is <span
+class="math inline">t_k=f(q_k)</span>. Its travel is <span
+class="math inline">C=\sum_k|t_{k+1}-t_k|</span>, its direct distance is
+<span class="math inline">C^{*}=|t_L-t_0|</span>, and its
+<em>Surplus</em> is <span class="math inline">S=C-C^{*}</span>. The
+total of its rises is <span
+class="math inline">U=\sum_k\max(0,t_{k+1}-t_k)</span>. The same
+definitions apply to any real sequence. For a start <span
+class="math inline">w</span>, <span
+class="math inline">S_{\min}(w)</span> and <span
+class="math inline">U_{\min}(w)</span> are the least local Surplus and
+the least number of rises over its routes, and <span
+class="math inline">w</span> <em>forces a rise</em> when <span
+class="math inline">U_{\min}(w)&gt;0</span>.</p>
+</div>
+<div class="definition">
+<p><strong>Definition 4</strong> (Averaged journey and weightings).
+Given a probability measure <span class="math inline">\mu</span> on the
+routes of <span class="math inline">w</span>, the averaged journey on a
+ruler <span class="math inline">f</span> is <span
+class="math inline">m_k=\mathbb{E}_\mu[f(q_k)]</span>. The
+<em>uniform</em> measure gives every complete route the same weight. The
+<em>random scheduler</em> chooses one of the available moves with equal
+probability at each step. These are different measures, and results are
+stated for the uniform measure unless the scheduler is named.</p>
+</div>
+<div id="rem:moves" class="remark">
+<p><em>Remark 1</em> (Two readings of the local count). <span
+class="math inline">\mathop{\mathrm{Des}}(p)</span> is also the number
+of moves available at <span class="math inline">p</span>. A rise in
+local disorder and an increase in the number of ways forward are the
+same event.</p>
+</div>
+<p>the relevant Fig. of the paper shows the whole model for
+four elements and one start of six.</p>
+<h2 id="sec:surplus">Surplus, the path taken against the direct
+path</h2>
+<p>Surplus is the instrument on which everything else in this paper
+rests, so I set out here what it is and show it at work on recorded
+runs. A walker goes from A to B. A record that keeps only A and B gives
+the direct distance. The walk itself may be longer, and Surplus is the
+difference (the relevant Fig. of the paper).</p>
+<p><strong>What kind of measure it is.</strong> </p>
+<ul>
+<li><p><strong>It belongs to a route and a ruler together.</strong> The
+same three moves from 2413 have Surplus 0 on one ruler and 2 on the
+other.</p></li>
+<li><p><strong>It is zero exactly when the reading never turns
+back</strong>, and otherwise it is twice the total of the moves away
+from the end (Lemma <a href="#lem:2u" data-reference-type="ref"
+data-reference="lem:2u">3</a>).</p></li>
+<li><p><strong>It is in the units of the ruler and involves no
+ratio.</strong> It does not grow when a setback is small or when a
+recovery happens to be large.</p></li>
+<li><p><strong>It cannot rise when readings are left out.</strong>
+Dropping intermediate readings shortens the travel and leaves the direct
+distance alone, by the triangle inequality. A coarser record can only
+hide wandering.</p></li>
+<li><p><strong>It behaves exactly under pooling.</strong> The Surplus of
+a mean is at most the mean Surplus, with the loss located step by step
+(Theorem <a href="#thm:avg" data-reference-type="ref"
+data-reference="thm:avg">6</a>). This is what allows a population to be
+compared with its own average.</p></li>
+</ul>
+<div class="nutshell">
+<p>A walker who needs to go one step down, and who goes down, up and
+down again, has travelled three. The Surplus is 2, which is the step
+back and the step that undoes it. A record of the start and the end
+shows a distance of one. <em>The two ends of a journey do not say how it
+went.</em></p>
+</div>
+<p><strong>An empirical illustration.</strong>  The delayed
+gratification score of Zhang et al. (2025) pairs each run of rises in
+the local count, of size <span class="math inline">b</span>, with the
+fall <span class="math inline">r</span> that follows, and averages <span
+class="math inline">(r-b)/b</span>. I use the records of 1,600 runs of
+100 cells, made to a protocol fixed in advance and scored with the
+authors’ own scorer (Sabine, 2026a). The conditions cross the cell-view
+sort with a textbook left-to-right bubble sort, frozen cells that an
+active neighbour can push with frozen cells that cannot move, and none
+to three frozen cells. The per-run records are provided with this paper,
+and <code>code/check6.py</code> recomputes every figure below.</p>
+<ul>
+<li><p><strong>The global count never rose.</strong> Each of 3,052,978
+recorded exchanges lowered the number of inversions by one, and <span
+class="math inline">S=2U</span> held on every local trace.</p></li>
+<li><p><strong>The score rose as the wandering fell.</strong> In the
+cell-view runs, as cells that cannot move went from none to three, the
+mean score rose by 20% while the mean number of rises per run fell by
+61%. This comparison was not among those fixed in advance. The score
+measures the size of a recovery relative to its setback, which is a
+different quantity from how often or how far a run turns back.</p></li>
+<li><p><strong>A sort with no cell-level policy showed the same
+trend.</strong> A textbook left-to-right bubble sort with such cells
+went from 0.083 to 0.211.</p></li>
+<li><p><strong>The score moved nearly sixfold with the work and the
+outcome fixed.</strong> Three rules for choosing among legal moves, on
+the same 200 lines, finished in the same number of moves with mean
+scores of 0.070, 0.378 and 0.414. The highest score went with the fewest
+rises.</p></li>
+<li><p><strong>Two orders of the same exchanges can share a Surplus and
+differ in score.</strong> With a fixed 5 between 2413 and 76, exchanging
+4 and 1 first gives the local trace <span
+class="math inline">2,3,2,1,0</span> and the other order gives <span
+class="math inline">2,1,2,1,0</span>. The Surplus is 2 in both. The
+scores are 2 and 1.</p></li>
+</ul>
+<p>Others had shown that the score depends on the choice of the local
+count (the relevant Section of the paper). What Surplus adds is a
+measure of the wandering itself, defined for any trace on any ruler,
+with an exact rule for what happens to it when traces are pooled. The
+remainder of this paper is what that rule yields.</p>
+<h2 id="basic-facts">Basic facts</h2>
+<p>Lemmas <a href="#lem:inv" data-reference-type="ref"
+data-reference="lem:inv">2</a> to <a href="#lem:count"
+data-reference-type="ref" data-reference="lem:count">5</a> are standard
+(Knuth, 1998; Björner and Brenti, 2005; Stanley, 1984). They are proved
+or cited here so that the paper can be checked by hand.</p>
+<div id="lem:inv" class="lemma">
+<p><strong>Lemma 2</strong> (One move, one inversion). <em>Every move
+lowers <span class="math inline">\mathop{\mathrm{Inv}}</span> by exactly
+one. Every route from <span class="math inline">w</span> has length
+<span class="math inline">L=\mathop{\mathrm{Inv}}(w)</span> and
+exchanges each pair of values inverted in <span
+class="math inline">w</span> exactly once, and no other pair. Routes
+from <span class="math inline">w</span> differ only in the order of the
+same <span class="math inline">L</span> exchanges.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A move at <span class="math inline">i</span>
+exchanges <span class="math inline">a=p_i&gt;b=p_{i+1}</span>, and the
+pair <span class="math inline">\{a,b\}</span> goes from inverted to not
+inverted. Any other pair either involves neither position and is
+unchanged, or involves one of <span class="math inline">a,b</span> and a
+value <span class="math inline">c</span> elsewhere. Since <span
+class="math inline">c</span> stands on the same side of both positions
+before and after, its order relative to <span
+class="math inline">a</span> and to <span class="math inline">b</span>
+is unchanged. So <span class="math inline">\mathop{\mathrm{Inv}}</span>
+falls by exactly one. A pair once put right is never exchanged again,
+since moves exchange only inverted neighbours. A route ends at <span
+class="math inline">e</span>, so each pair inverted in <span
+class="math inline">w</span> is exchanged exactly once. ◻</p>
+</div>
+<div id="lem:2u" class="lemma">
+<p><strong>Lemma 3</strong> (Surplus is twice the rises). <em>For a real
+sequence <span class="math inline">t_0,\dots,t_L</span> with <span
+class="math inline">t_L\le t_0</span>, <span
+class="math inline">S=2U</span>. Every global trace has <span
+class="math inline">S=0</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let <span
+class="math inline">F=\sum_k\max(0,t_k-t_{k+1})</span>. Then <span
+class="math inline">C=U+F</span> and <span
+class="math inline">t_0-t_L=F-U\ge0</span>, so <span
+class="math inline">C^{*}=F-U</span> and <span
+class="math inline">S=2U</span>. The global trace never rises, by
+Lemma <a href="#lem:inv" data-reference-type="ref"
+data-reference="lem:inv">2</a>. ◻</p>
+</div>
+<div id="lem:window" class="lemma">
+<p><strong>Lemma 4</strong> (Window rulers move by at most one). <em>A
+move changes <span class="math inline">D_h</span> by <span
+class="math inline">-1</span>, <span class="math inline">0</span> or
+<span class="math inline">+1</span>. Some move in some line of <span
+class="math inline">n</span> elements raises <span
+class="math inline">D_h</span> if and only if <span
+class="math inline">h&lt;\lfloor n/2\rfloor</span>. In particular a move
+exchanging <span class="math inline">a&gt;b</span> at positions <span
+class="math inline">i,i+1</span> changes <span
+class="math inline">\mathop{\mathrm{Des}}</span> by <span
+class="math display">-1+[\,b&lt;p_{i-1}&lt;a\,]+[\,b&lt;p_{i+2}&lt;a\,],</span>
+where a bracket is 1 if the position exists and the condition holds, and
+0 otherwise.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The exchanged pair leaves the count. Take a position
+<span class="math inline">j&lt;i</span> holding <span
+class="math inline">x</span>, at distance <span
+class="math inline">d=i-j</span>. If <span
+class="math inline">d&lt;h</span> both of its pairs with the two
+exchanged positions are counted before and after, and together they are
+unchanged. If <span class="math inline">d&gt;h</span> neither is
+counted. If <span class="math inline">d=h</span> only the pair with
+position <span class="math inline">i</span> is counted. It compares
+<span class="math inline">x</span> with <span
+class="math inline">a</span> before and with <span
+class="math inline">b</span> after, so the count gains one exactly when
+<span class="math inline">b&lt;x&lt;a</span>. The same holds on the
+right for position <span class="math inline">i+1+h</span>. A rise needs
+both outer positions to exist, which requires <span
+class="math inline">n\ge 2h+2</span>. Conversely, when <span
+class="math inline">n\ge2h+2</span> place <span
+class="math inline">a=n</span> and <span class="math inline">b=1</span>
+at positions <span class="math inline">h+1,h+2</span> and any other
+values at positions <span class="math inline">1</span> and <span
+class="math inline">2h+2</span>. ◻</p>
+</div>
+<div id="lem:count" class="lemma">
+<p><strong>Lemma 5</strong> (Counting). <em><span
+class="math inline">N(w_0)</span> is the number of standard Young
+tableaux of staircase shape <span
+class="math inline">(n-1,\dots,1)</span> (Stanley, 1984; Edelman and
+Greene, 1987). Under the uniform measure, <span
+class="math display">m_k=\frac{1}{N(w)}\sum_{\mathop{\mathrm{Inv}}(q)=\mathop{\mathrm{Inv}}(w)-k}N(w\to
+q)\,N(q)\,f(q),</span> <span
+class="math display">\mathbb{E}[U]=\frac{1}{N(w)}\sum_{q\to r}N(w\to
+q)\,N(r)\,\max\bigl(0,f(r)-f(q)\bigr).</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By Lemma <a href="#lem:inv" data-reference-type="ref"
+data-reference="lem:inv">2</a> each route passes through exactly one
+line <span class="math inline">q</span> with <span
+class="math inline">\mathop{\mathrm{Inv}}(q)=\mathop{\mathrm{Inv}}(w)-k</span>
+at step <span class="math inline">k</span>, and <span
+class="math inline">N(w\to q)N(q)</span> routes do so. Each move <span
+class="math inline">q\to r</span> is used by <span
+class="math inline">N(w\to q)N(r)</span> routes. ◻</p>
+</div>
+<p>The counting formulas make every average in this paper exact. For
+eight elements there are 48,608,795,688,960 routes from the reversed
+line, and none needs to be listed.</p>
+<h2 id="averaging">Averaging</h2>
+<div id="thm:avg" class="theorem">
+<p><strong>Theorem 6</strong> (Averaging never adds Surplus). <em>Let
+<span class="math inline">\mu</span> be a probability measure on a
+finite set of real sequences <span
+class="math inline">t^{(r)}_0,\dots,t^{(r)}_L</span> that share their
+first value and their last value. Let <span
+class="math inline">m_k=\mathbb{E}_\mu[t^{(r)}_k]</span> and <span
+class="math inline">\Delta^{(r)}_k=t^{(r)}_{k+1}-t^{(r)}_k</span>. Then
+<span
+class="math display">\mathbb{E}_\mu[S]-S(m)\;=\;\sum_{k=0}^{L-1}\Bigl(\mathbb{E}_\mu\bigl|\Delta_k\bigr|-\bigl|\mathbb{E}_\mu\Delta_k\bigr|\Bigr)\;\ge\;0,</span>
+and the <span class="math inline">k</span>th term is zero if and only
+if, among sequences of positive weight, the steps <span
+class="math inline">\Delta_k</span> do not take both signs.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> All the sequences and their mean share first and last
+values, so <span class="math inline">C^{*}</span> is the same for each
+of them and for <span class="math inline">m</span>. The travel of <span
+class="math inline">m</span> is <span
+class="math inline">\sum_k|\mathbb{E}\Delta_k|</span> by linearity, and
+the expected travel is <span
+class="math inline">\sum_k\mathbb{E}|\Delta_k|</span>. Each term is
+non-negative since <span
+class="math inline">|\mathbb{E}X|\le\mathbb{E}|X|</span>, with equality
+exactly when <span class="math inline">X</span> does not take both
+signs. ◻</p>
+</div>
+<div class="nutshell">
+<p>Take two traces between the same ends, <span
+class="math inline">2,3,2,1,0</span> and <span
+class="math inline">2,1,2,1,0</span>. Each turns back once and has
+Surplus 2. At the first step one rises as the other falls, and at the
+second they do the reverse. Their mean is <span
+class="math inline">2,2,2,1,0</span>, which never turns back. Pooling
+smoothed nobody’s path. It set two opposite movements against each
+other, and that is the only way a mean can lose Surplus. <em>A mean is
+calm where its members disagree.</em></p>
+</div>
+<div id="cor:step" class="corollary">
+<p><strong>Corollary 7</strong> (What is removed at each step). <em>With
+<span class="math inline">\Delta^{+}=\max(\Delta,0)</span> and <span
+class="math inline">\Delta^{-}=\max(-\Delta,0)</span>, the <span
+class="math inline">k</span>th term equals <span
+class="math inline">2\min(\mathbb{E}\Delta^{+}_k,\mathbb{E}\Delta^{-}_k)</span>.
+For sequences that end no higher than they begin, <span
+class="math inline">\mathbb{E}S=2\sum_k\mathbb{E}\Delta^{+}_k</span>,
+which depends only on the joint distributions of consecutive
+values.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span
+class="math inline">\mathbb{E}|\Delta|=\mathbb{E}\Delta^{+}+\mathbb{E}\Delta^{-}</span>,
+<span
+class="math inline">\mathbb{E}\Delta=\mathbb{E}\Delta^{+}-\mathbb{E}\Delta^{-}</span>,
+and <span class="math inline">x+y-|x-y|=2\min(x,y)</span> for <span
+class="math inline">x,y\ge0</span>. The second statement follows from
+Lemma <a href="#lem:2u" data-reference-type="ref"
+data-reference="lem:2u">3</a>. ◻</p>
+</div>
+<div id="cor:committee" class="corollary">
+<p><strong>Corollary 8</strong> (Within and between groups). <em>Let the
+sequences be divided into groups <span class="math inline">g</span> with
+weights <span class="math inline">w_g&gt;0</span> summing to 1, and
+write <span class="math inline">\mathbb{E}_g</span> for the mean within
+group <span class="math inline">g</span>. At any step, <span
+class="math display">\mathbb{E}|\Delta|-|\mathbb{E}\Delta| \;=\;
+\underbrace{\sum_g
+w_g\bigl(\mathbb{E}_g|\Delta|-|\mathbb{E}_g\Delta|\bigr)}_{\text{erased
+within groups}} \;+\; \underbrace{\Bigl(\sum_g
+w_g|\mathbb{E}_g\Delta|-|\mathbb{E}\Delta|\Bigr)}_{\text{erased between
+groups}},</span> and both terms are non-negative. The first is zero
+exactly when no group contains steps of both signs. The second is zero
+exactly when the group means do not take both signs. For judgements of
+<span class="math inline">\pm1</span> in which a share <span
+class="math inline">p_g</span> of group <span
+class="math inline">g</span> prefers the first of two options, the total
+erased is <span class="math inline">2\min(p,1-p)</span> with <span
+class="math inline">p=\sum_g w_gp_g</span>, of which <span
+class="math inline">\sum_g w_g\,2\min(p_g,1-p_g)</span> is erased within
+groups.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Add and subtract <span class="math inline">\sum_g
+w_g|\mathbb{E}_g\Delta|</span>. Each bracket is an instance of the
+quantity in Theorem <a href="#thm:avg" data-reference-type="ref"
+data-reference="thm:avg">6</a>. ◻</p>
+</div>
+<div class="nutshell">
+<p>Two equal groups hold 90% and 10% for an option. Pooled as one
+population they are split evenly, and the whole disagreement is erased.
+Averaged within each group first, one fifth is erased and four fifths
+remain visible as the difference between two group means. The corollary
+gives this split exactly for any grouping. <em>A difference kept between
+groups is a difference still on the record.</em></p>
+</div>
+<div id="cor:bt" class="corollary">
+<p><strong>Corollary 9</strong> (A contested comparison under a
+Bradley–Terry model). <em>Suppose a share <span
+class="math inline">p\in(0,1)</span> of comparisons favours the first of
+two options, and the probability of that preference is modelled as <span
+class="math inline">1/(1+e^{-d})</span> with <span
+class="math inline">d</span> the difference of their fitted rewards. The
+maximum-likelihood value is <span
+class="math inline">d=\log\bigl(p/(1-p)\bigr)</span>, which is 0 at
+<span class="math inline">p=\tfrac12</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The log-likelihood is strictly concave in <span
+class="math inline">d</span> with derivative <span
+class="math inline">p-1/(1+e^{-d})</span>. ◻</p>
+</div>
+<div id="rem:direction" class="remark">
+<p><em>Remark 10</em> (Common direction is enough, and is needed). The
+identity of Theorem <a href="#thm:avg" data-reference-type="ref"
+data-reference="thm:avg">6</a> does not need common endpoints. It holds
+whenever the displacements <span
+class="math inline">t^{(r)}_L-t^{(r)}_0</span> of the sequences do not
+take both signs, since then the mean direct distance equals the direct
+distance of the mean. Members may start and finish at different values.
+When members move in opposite directions the conclusion can fail. The
+sequences <span class="math inline">(0,2,2)</span> and <span
+class="math inline">(2,2,0)</span> each have Surplus 0, and their mean
+<span class="math inline">(1,2,1)</span> has Surplus 2. Averaging
+smooths a population that shares a direction and can invent a detour for
+one that does not.</p>
+</div>
+<div class="remark">
+<p><em>Remark 11</em>. Theorem <a href="#thm:avg"
+data-reference-type="ref" data-reference="thm:avg">6</a> uses only the
+triangle inequality. Its content is the exact accounting. The loss is
+located step by step, it is zero wherever the pooled members move the
+same way, and Corollary <a href="#cor:committee"
+data-reference-type="ref" data-reference="cor:committee">8</a> says how
+much of it any grouping avoids.</p>
+</div>
+<h2 id="the-reversed-line">The reversed line</h2>
+<div id="lem:rev" class="lemma">
+<p><strong>Lemma 12</strong> (Reversal symmetry). <em>For the start
+<span class="math inline">w_0</span> with <span
+class="math inline">L=\binom n2</span>, <span
+class="math inline">\mathop{\mathrm{Des}}(q_{L-k})</span> has the same
+distribution as <span
+class="math inline">n-1-\mathop{\mathrm{Des}}(q_k)</span> under the
+uniform measure. In particular <span
+class="math inline">m_k+m_{L-k}=n-1</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let <span
+class="math inline">c(p)=(n+1-p_1,\dots,n+1-p_n)</span>, so <span
+class="math inline">\mathop{\mathrm{Des}}(c(p))=n-1-\mathop{\mathrm{Des}}(p)</span>.
+Given a route <span class="math inline">q_0,\dots,q_L</span> from <span
+class="math inline">w_0</span>, the sequence <span
+class="math inline">q&#39;_k=c(q_{L-k})</span> is again a route from
+<span class="math inline">w_0</span>, and the map is an involution on
+routes. This is a case of the symmetry of random sorting networks (Angel
+et al., 2007). ◻</p>
+</div>
+<div id="thm:c1" class="theorem">
+<p><strong>Theorem 13</strong> (The mean from the reversed line never
+rises). <em>Let <span class="math inline">q_0=w_0,\dots,q_L=e</span> be
+a uniformly random route from the reversed line of <span
+class="math inline">n\ge2</span> elements. Then the following hold for
+every <span class="math inline">k</span>.</em></p>
+<ol>
+<li><p><em><span class="math inline">q_k</span> and <span
+class="math inline">q_k^{-1}</span> have the same
+distribution;</em></p></li>
+<li><p><em><span class="math inline">\mathop{\mathrm{Des}}(q_k)</span>
+has the same distribution as <span
+class="math inline">\mathop{\mathrm{iDes}}(q_k)</span>;</em></p></li>
+<li><p><em><span class="math inline">\mathop{\mathrm{iDes}}</span> never
+rises along any route, so <span
+class="math inline">\mathbb{E}[\mathop{\mathrm{Des}}(q_k)]</span> is
+non-increasing in <span class="math inline">k</span> and the averaged
+local journey has Surplus 0.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Write <span class="math inline">s_i</span> for the
+exchange of positions <span class="math inline">i,i+1</span> and <span
+class="math inline">r(u)</span> for the number of reduced words of a
+permutation <span class="math inline">u</span>, that is, of shortest
+expressions of <span class="math inline">u</span> as a product of the
+<span class="math inline">s_i</span>. A move is a right multiplication
+by some <span class="math inline">s_i</span> that lowers <span
+class="math inline">\mathop{\mathrm{Inv}}</span>, so <span
+class="math inline">N(q)=r(q)</span> and <span
+class="math inline">N(w_0\to q)=r(q^{-1}w_0)</span>. The probability
+that the route passes through <span class="math inline">q</span> is
+therefore <span
+class="math inline">r(q^{-1}w_0)\,r(q)/r(w_0)</span>.</p>
+<p>Two symmetries of <span class="math inline">r</span> are elementary.
+Reversing a reduced word gives <span
+class="math inline">r(u)=r(u^{-1})</span>. Conjugation by <span
+class="math inline">w_0</span> sends <span
+class="math inline">s_i</span> to <span
+class="math inline">s_{n-i}</span> and reduced words to reduced words,
+so <span class="math inline">r(w_0uw_0)=r(u)</span>. Hence <span
+class="math display">r(q\,w_0)=r\bigl((q\,w_0)^{-1}\bigr)=r(w_0\,q^{-1})=r\bigl(w_0(w_0q^{-1})w_0\bigr)=r(q^{-1}w_0).</span>
+The probability of passing through <span
+class="math inline">q^{-1}</span> is <span
+class="math inline">r(q\,w_0)\,r(q^{-1})/r(w_0)=r(q^{-1}w_0)\,r(q)/r(w_0)</span>,
+the same as for <span class="math inline">q</span>. Since <span
+class="math inline">\mathop{\mathrm{Inv}}(q^{-1})=\mathop{\mathrm{Inv}}(q)</span>,
+both lie at the same step. This proves (i), and (ii) follows since <span
+class="math inline">\mathop{\mathrm{iDes}}(q)=\mathop{\mathrm{Des}}(q^{-1})</span>.</p>
+<p>For (iii), a move exchanges two values <span
+class="math inline">a&gt;b</span> that stand next to each other and
+changes the relative order of no other pair of values. So the set of
+<span class="math inline">i</span> with <span
+class="math inline">i+1</span> to the left of <span
+class="math inline">i</span> either loses one member, when <span
+class="math inline">a=b+1</span>, or is unchanged. Thus <span
+class="math inline">\mathop{\mathrm{iDes}}(q_{k+1})\le\mathop{\mathrm{iDes}}(q_k)</span>
+on every route, and by (ii) <span
+class="math inline">\mathbb{E}[\mathop{\mathrm{Des}}(q_k)]=\mathbb{E}[\mathop{\mathrm{iDes}}(q_k)]</span>
+is non-increasing. ◻</p>
+</div>
+<div class="nutshell">
+<p>The reversed line 4321 has 16 routes. Eight of them turn back once
+and eight never do. Their mean reads <span class="math inline">3,\ 2,\
+7/4,\ 3/2,\ 5/4,\ 1,\ 0</span>. It never rises, and in the middle it
+takes values that no route can take. The theorem says that the mean from
+a reversed line never rises at any length, however many of its routes
+turn back. <em>Something can be made by many, held by none, and
+subsequently discovered by anyone.</em></p>
+</div>
+<div id="cor:stoch" class="corollary">
+<p><strong>Corollary 14</strong> (Stochastic monotonicity, and all
+window rulers). <em>From the reversed line under the uniform measure,
+<span class="math inline">\mathop{\mathrm{Des}}(q_k)</span> is
+stochastically non-increasing in <span class="math inline">k</span>. The
+same holds for every ruler <span
+class="math inline">F(q)=\sum_{i&lt;j}a_{ij}[q_i&gt;q_j]</span> with
+<span class="math inline">a_{ij}\ge0</span>, and in particular for every
+window ruler <span class="math inline">D_h</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">F(q^{-1})</span> is a
+non-negative weighted count of pairs of values that are out of order,
+with weights fixed by the values. Each move puts one such pair right and
+changes no other, so <span class="math inline">F(q_k^{-1})</span> never
+rises on any route. By (i), <span class="math inline">F(q_k)</span> has
+the same distribution as <span
+class="math inline">F(q_k^{-1})</span>. ◻</p>
+</div>
+<p>In words, the average of the local ruler from the reversed line
+equals the average of a second ruler that no route can make rise. Every
+route may stumble on the first, and the population as a whole is
+counted, without loss, by the second. the relevant Fig. of the paper shows the mean and what
+it leaves out.</p>
+<div id="prop:layered" class="proposition">
+<p><strong>Proposition 15</strong> (Which starts share the symmetry).
+<em>Under the uniform measure, <span class="math inline">q_k</span> and
+<span class="math inline">q_k^{-1}</span> have the same distribution at
+every step if and only if the start is <em>layered</em>, that is, made
+of decreasing runs of consecutive values placed in increasing order.
+There are <span class="math inline">2^{n-1}</span> such starts, and from
+each of them the mean local count never rises.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <em>Necessity.</em> At step 0 the symmetry requires
+<span class="math inline">w=w^{-1}</span>. At step 1 the possible states
+are <span class="math inline">ws_i</span> for the descents <span
+class="math inline">i</span> of <span class="math inline">w</span>, and
+the set must be closed under inversion. Now <span
+class="math inline">(ws_i)^{-1}=s_iw</span>, which exchanges the values
+<span class="math inline">i</span> and <span
+class="math inline">i+1</span> in <span class="math inline">w</span>,
+while <span class="math inline">ws_j</span> exchanges the values at
+positions <span class="math inline">j,j+1</span>. So for each descent
+position <span class="math inline">i</span> there is a descent position
+<span class="math inline">j</span> with <span
+class="math inline">\{w_j,w_{j+1}\}=\{i,i+1\}</span>. The map <span
+class="math inline">i\mapsto j</span> is injective on a finite set,
+hence onto, so every descent of <span class="math inline">w</span> joins
+two consecutive values. Each maximal decreasing run is then an interval
+of consecutive values. Neighbouring runs meet at an ascent, so the
+intervals increase from left to right.</p>
+<p><em>Sufficiency.</em> Let <span class="math inline">w</span> be
+layered with blocks <span class="math inline">B_1,\dots,B_b</span>. No
+pair of values from different blocks is inverted, so a route is an
+interleaving of one route for each block, and every interleaving is
+legal. The uniform measure on routes is therefore the product of the
+uniform measures on block routes with a uniformly chosen interleaving. A
+state at step <span class="math inline">k</span> is a tuple <span
+class="math inline">(q^1,\dots,q^b)</span>, and the number of moves made
+in block <span class="math inline">j</span> is fixed by <span
+class="math inline">\mathop{\mathrm{Inv}}(q^j)</span>. Its probability
+is a factor depending only on those numbers, times the product of the
+block probabilities. Inversion acts block by block, preserves each <span
+class="math inline">\mathop{\mathrm{Inv}}(q^j)</span>, and preserves
+each block probability by Theorem <a href="#thm:c1"
+data-reference-type="ref" data-reference="thm:c1">13</a>(i). The last
+statement follows as in Theorem <a href="#thm:c1"
+data-reference-type="ref" data-reference="thm:c1">13</a>(iii). A layered
+start is fixed by where its runs end, which gives <span
+class="math inline">2^{n-1}</span> choices. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 16</em> (The weighting matters). Theorem <a href="#thm:c1"
+data-reference-type="ref" data-reference="thm:c1">13</a> is a statement
+about equal weights on complete routes. Under the random scheduler the
+mean from the reversed line of five rises once, with averaged Surplus
+<span class="math inline">1/27</span>. The symmetry (i) fails for that
+measure.</p>
+</div>
+<div class="remark">
+<p><em>Remark 17</em>. The symmetry of Proposition <a
+href="#prop:layered" data-reference-type="ref"
+data-reference="prop:layered">15</a> is sufficient for a monotone mean
+and is not necessary. The start 361542 is not layered, and its mean
+never rises (the relevant Fig. of the paperb). Section <a
+href="#sec:census" data-reference-type="ref"
+data-reference="sec:census">8</a> counts all such starts.</p>
+</div>
+<div id="prop:gap" class="proposition">
+<p><strong>Proposition 18</strong> (The gap is unbounded). <em>Place
+<span class="math inline">b</span> copies of the start <span
+class="math inline">361542</span> side by side, on disjoint intervals of
+values in increasing order. On the resulting line of <span
+class="math inline">6b</span> elements every route rises at least <span
+class="math inline">b</span> times and some route rises exactly <span
+class="math inline">b</span> times, so <span
+class="math inline">S_{\min}=2b</span>, while the equal-weight mean
+never rises.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> No pair of values from different copies is inverted,
+and each junction between copies is an ascent throughout. So the local
+count is the sum of the counts of the copies, a route is an interleaving
+of one route for each copy, and its rises are the rises of those routes.
+By exact enumeration of the 432 routes of one copy, every one rises at
+least once and 138 of them rise exactly once. So each copy contributes
+at least one rise, and sorting the copies one after another by such
+routes gives exactly <span class="math inline">b</span>. Under the
+uniform measure the interleaving is uniform and independent of the
+routes chosen. Let <span class="math inline">K_j(k)</span> be the number
+of moves made in copy <span class="math inline">j</span> after <span
+class="math inline">k</span> moves in all, and let <span
+class="math inline">m</span> be the mean trace of a single copy, which
+is non-increasing by the same enumeration. The mean of the whole is
+<span class="math inline">\sum_j\mathbb{E}[m(K_j(k))]</span>. Each <span
+class="math inline">K_j(k)</span> is non-decreasing in <span
+class="math inline">k</span> on every interleaving, so each term is
+non-increasing. ◻</p>
+</div>
+<div class="nutshell">
+<p>From 361542 every one of the 432 routes must turn back at least once,
+and the mean of the 432 never turns back. Place <span
+class="math inline">b</span> copies side by side and every route must
+turn back at least <span class="math inline">b</span> times, while the
+mean still never does. The distance between what the pooled record shows
+and what any member can do has no upper limit. <em>The pool can show no
+difficulty at all where every member has some.</em></p>
+</div>
+<h2 id="the-least-number-of-rises-and-the-peak">The least number of
+rises, and the peak</h2>
+<p>Two different costs can be asked of a route. One is cumulative, the
+number of rises <span class="math inline">U</span>. The other is the
+highest value the local count reaches.</p>
+<div id="thm:peak" class="theorem">
+<p><strong>Theorem 19</strong> (Peak bound). <em>For a start <span
+class="math inline">p</span> let <span
+class="math inline">P(p)=\min_{\text{routes}}\max_k\mathop{\mathrm{Des}}(q_k)</span>.
+Then <span
+class="math display">\mathop{\mathrm{Des}}(p)\;\le\;P(p)\;\le\;\mathop{\mathrm{Des}}(p)+1,</span>
+and the upper bound is attained by <span
+class="math inline">p=2413</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The lower bound holds since <span
+class="math inline">q_0=p</span>. For the upper bound use the following
+route. Keep a sorted prefix holding the smallest values. At each stage
+take the smallest value <span class="math inline">x</span> of the
+remaining suffix and move it left, one exchange at a time, to the front
+of the suffix. Each exchange is legal since <span
+class="math inline">x</span> is smaller than its left neighbour.</p>
+<p>Write the suffix at the start of a stage as <span
+class="math inline">A\,x\,B</span>, and at a later moment of the stage
+as <span class="math inline">C\,x\,E\,B</span> with <span
+class="math inline">A=CE</span>. Comparisons inside <span
+class="math inline">C</span>, <span class="math inline">E</span> and
+<span class="math inline">B</span> are unchanged, and <span
+class="math inline">x</span> is smaller than every other value of the
+suffix. At the start of the stage the junction of <span
+class="math inline">E</span> with <span class="math inline">x</span> is
+a descent when <span class="math inline">E</span> is non-empty, and the
+junction of <span class="math inline">x</span> with <span
+class="math inline">B</span> is not. At the later moment the junction of
+<span class="math inline">C</span> with <span
+class="math inline">x</span> is a descent when <span
+class="math inline">C</span> is non-empty, the junction of <span
+class="math inline">x</span> with <span class="math inline">E</span> is
+not, the junction inside <span class="math inline">A</span> between
+<span class="math inline">C</span> and <span
+class="math inline">E</span> is no longer compared, and the junction of
+<span class="math inline">E</span> with <span
+class="math inline">B</span> is new. So when <span
+class="math inline">C</span> and <span class="math inline">E</span> are
+both non-empty the count has changed by <span
+class="math inline">[\text{descent at }E|B]-[\text{descent at
+}C|E]\le1</span>. When <span class="math inline">C</span> is empty the
+stage ends with suffix <span class="math inline">x\,A\,B</span>, and the
+count is the count inside <span class="math inline">A</span> and <span
+class="math inline">B</span> plus at most one for the junction <span
+class="math inline">A|B</span>, which is no more than at the start of
+the stage, where the junction <span class="math inline">A|x</span>
+contributed one. The boundary between the sorted prefix and the suffix
+is never a descent.</p>
+<p>So the count at the end of each stage is no higher than at its start,
+and within a stage it exceeds the stage’s starting count by at most one.
+By induction over stages the count never exceeds <span
+class="math inline">\mathop{\mathrm{Des}}(p)+1</span>. For <span
+class="math inline">p=2413</span> the only move gives <span
+class="math inline">2143</span> with count 2. ◻</p>
+</div>
+<div id="cor:firstmove" class="corollary">
+<p><strong>Corollary 20</strong> (A higher peak is decided by the first
+move). <em>For an unsorted start <span class="math inline">p</span>,
+<span class="math inline">P(p)=\mathop{\mathrm{Des}}(p)+1</span> if and
+only if every move available at <span class="math inline">p</span>
+raises the local count. Among all starts of <span
+class="math inline">n</span> elements the share for which this holds is
+at most <span class="math inline">(5/6)^{\lfloor n/3\rfloor}</span>,
+which tends to zero.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If every first move raises the count the peak exceeds
+<span class="math inline">\mathop{\mathrm{Des}}(p)</span> on every
+route. Suppose some first move lowers the count, giving <span
+class="math inline">q</span> with <span
+class="math inline">\mathop{\mathrm{Des}}(q)=\mathop{\mathrm{Des}}(p)-1</span>.
+Theorem <a href="#thm:peak" data-reference-type="ref"
+data-reference="thm:peak">19</a> gives a route from <span
+class="math inline">q</span> that never exceeds <span
+class="math inline">\mathop{\mathrm{Des}}(q)+1=\mathop{\mathrm{Des}}(p)</span>.
+Suppose instead that a first move, exchanging <span
+class="math inline">a&gt;b</span>, leaves the count unchanged. By
+Lemma <a href="#lem:window" data-reference-type="ref"
+data-reference="lem:window">4</a> it creates exactly one new descent,
+say on the right, between <span class="math inline">a</span> and the
+next value <span class="math inline">y</span> with <span
+class="math inline">b&lt;y&lt;a</span>. Exchange <span
+class="math inline">a</span> and <span class="math inline">y</span>. The
+value now to the left of the pair is <span
+class="math inline">b&lt;y</span>, so no descent is created on the left,
+and the change is <span class="math inline">-1</span> or <span
+class="math inline">0</span>. While it is <span
+class="math inline">0</span> a new descent has again been created to the
+right of <span class="math inline">a</span>, and the step can be
+repeated. The value <span class="math inline">a</span> moves right at
+each step, so after finitely many steps the count falls to <span
+class="math inline">\mathop{\mathrm{Des}}(p)-1</span> without having
+exceeded <span class="math inline">\mathop{\mathrm{Des}}(p)</span>, and
+the first case applies. The case of a new descent on the left is the
+mirror image, following <span class="math inline">b</span>
+leftwards.</p>
+<p>For the bound, divide the positions into <span
+class="math inline">\lfloor n/3\rfloor</span> disjoint blocks of three.
+If some block holds three values in decreasing order, the move at its
+first two positions creates no descent on its right, so it does not
+raise the count. In a uniformly random line each block is decreasing
+with probability <span class="math inline">1/6</span>,
+independently. ◻</p>
+</div>
+<div class="nutshell">
+<p>A start may force many steps back. It cannot force a walker far above
+where it began. Some route always keeps the local count within one of
+its starting value, and the first move decides whether even that one is
+needed. How many setbacks a process must pass through, and how bad its
+worst moment must be, are separate questions.</p>
+</div>
+<div id="thm:match" class="theorem">
+<p><strong>Theorem 21</strong> (Least number of rises on 321-avoiding
+lines). <em>Let <span class="math inline">p</span> have no decreasing
+subsequence of length three. Let <span class="math inline">G(p)</span>
+be its inversion graph, with the values as vertices and an edge for each
+inverted pair, and let <span class="math inline">M(p)</span> be the size
+of a maximum matching in <span class="math inline">G(p)</span>. Then
+<span
+class="math display">U_{\min}(p)\;=\;M(p)-\mathop{\mathrm{Des}}(p)\;=\;n-\mathop{\mathrm{LIS}}(p)-\mathop{\mathrm{Des}}(p),</span>
+where <span class="math inline">\mathop{\mathrm{LIS}}(p)</span> is the
+length of a longest increasing subsequence. Moreover, for every route,
+<span class="math inline">U=M(p)-\mathop{\mathrm{Des}}(p)+W</span>,
+where <span class="math inline">W</span> is the number of moves at which
+<span class="math inline">\mathop{\mathrm{Des}}</span> falls and <span
+class="math inline">M</span> does not.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <em>Setting.</em> A move deletes one edge of <span
+class="math inline">G</span> and creates none, so every line on a route
+also avoids <span class="math inline">321</span>. In such a line a value
+with an inversion is either a <em>top</em> (larger and earlier in each
+of its inversions) or a <em>bottom</em> (smaller and later), and never
+both, since a value that is both gives a decreasing triple. So <span
+class="math inline">G</span> is bipartite. Its independent sets are the
+increasing subsequences, so a minimum vertex cover has <span
+class="math inline">n-\mathop{\mathrm{LIS}}</span> vertices, and König’s
+theorem gives <span class="math inline">M=n-\mathop{\mathrm{LIS}}</span>
+(Lovász and Plummer, 1986). No two descents are adjacent, so the
+descents form a matching and <span
+class="math inline">M\ge\mathop{\mathrm{Des}}</span>.</p>
+<p><em>Local lemma.</em> Let a move exchange <span
+class="math inline">a&gt;b</span> at positions <span
+class="math inline">i,i+1</span>. If the move does not lower <span
+class="math inline">\mathop{\mathrm{Des}}</span>, it does not lower
+<span class="math inline">M</span>. By Lemma <a href="#lem:window"
+data-reference-type="ref" data-reference="lem:window">4</a> a move that
+does not lower <span class="math inline">\mathop{\mathrm{Des}}</span>
+creates a new descent on the left or on the right. Suppose it is on the
+left, so <span class="math inline">x=p_{i-1}</span> satisfies <span
+class="math inline">b&lt;x&lt;a</span>. Take a maximum matching. If it
+omits the edge <span class="math inline">ab</span> it survives the move.
+If it contains <span class="math inline">ab</span> and <span
+class="math inline">x</span> is unmatched, replace <span
+class="math inline">ab</span> by <span class="math inline">xb</span>. If
+<span class="math inline">x</span> is matched to <span
+class="math inline">c</span>, then <span class="math inline">x</span> is
+a top, since <span class="math inline">xb</span> is an inversion, so
+<span class="math inline">c</span> is later and smaller than <span
+class="math inline">x</span>. As <span class="math inline">a</span> and
+<span class="math inline">b</span> are matched to each other, <span
+class="math inline">c</span> stands after <span
+class="math inline">b</span>, and <span
+class="math inline">a&gt;x&gt;c</span> makes <span
+class="math inline">ac</span> an inversion. Replace <span
+class="math inline">ab</span> and <span class="math inline">xc</span> by
+<span class="math inline">xb</span> and <span
+class="math inline">ac</span>. In each case a maximum matching avoids
+<span class="math inline">ab</span> and survives. The case on the right
+is the same with tops and bottoms exchanged. With <span
+class="math inline">y=p_{i+2}</span> and <span
+class="math inline">b&lt;y&lt;a</span>, <span
+class="math inline">y</span> is a bottom. If <span
+class="math inline">y</span> is matched to <span
+class="math inline">c</span> then <span class="math inline">c</span> is
+earlier and larger than <span class="math inline">y</span>, it stands
+before <span class="math inline">a</span>, and <span
+class="math inline">c&gt;y&gt;b</span> makes <span
+class="math inline">cb</span> an inversion. Replace <span
+class="math inline">ab</span> and <span class="math inline">cy</span> by
+<span class="math inline">ay</span> and <span
+class="math inline">cb</span>.</p>
+<p><em>Lower bound.</em> A move changes <span
+class="math inline">M</span> by <span class="math inline">0</span> or
+<span class="math inline">-1</span>. Along a route <span
+class="math inline">M</span> falls from <span
+class="math inline">M(p)</span> to <span class="math inline">0</span>,
+so exactly <span class="math inline">M(p)</span> moves lower it, and by
+the local lemma each of them lowers <span
+class="math inline">\mathop{\mathrm{Des}}</span>. The number of moves
+that lower <span class="math inline">\mathop{\mathrm{Des}}</span> is
+therefore <span class="math inline">M(p)+W</span>. Since <span
+class="math inline">\mathop{\mathrm{Des}}</span> ends at 0, the falls
+exceed the rises by <span
+class="math inline">\mathop{\mathrm{Des}}(p)</span>, so <span
+class="math inline">U=M(p)+W-\mathop{\mathrm{Des}}(p)</span>.</p>
+<p><em>Attainment.</em> It remains to find a route with <span
+class="math inline">W=0</span>. If some move does not lower <span
+class="math inline">\mathop{\mathrm{Des}}</span>, make it. It adds
+nothing to <span class="math inline">W</span>. Otherwise every available
+move lowers <span class="math inline">\mathop{\mathrm{Des}}</span>, and
+I claim one of them lowers <span class="math inline">M</span>. First,
+every top is then the top of a descent. Suppose <span
+class="math inline">p_i</span> is a top and <span
+class="math inline">p_i&lt;p_{i+1}</span>. Let <span
+class="math inline">j</span> be the first later position with <span
+class="math inline">p_j&lt;p_i</span>. Then <span
+class="math inline">j\ge i+2</span>, the values <span
+class="math inline">x=p_{j-2}</span> and <span
+class="math inline">a=p_{j-1}</span> are at least <span
+class="math inline">p_i</span>, and <span
+class="math inline">b=p_j</span> is smaller than both. Avoidance of
+<span class="math inline">321</span> gives <span
+class="math inline">x&lt;a</span>, so the move at <span
+class="math inline">j-1</span> creates a descent on its left and does
+not lower <span class="math inline">\mathop{\mathrm{Des}}</span>, a
+contradiction. By the mirror argument every bottom is the bottom of a
+descent. So there are exactly <span
+class="math inline">\mathop{\mathrm{Des}}</span> tops and <span
+class="math inline">\mathop{\mathrm{Des}}</span> bottoms and <span
+class="math inline">M=\mathop{\mathrm{Des}}</span>. Take the leftmost
+descent <span class="math inline">a&gt;b</span>. The prefix ending at
+<span class="math inline">a</span> is increasing, and the value before
+<span class="math inline">a</span>, if there is one, is less than <span
+class="math inline">b</span>, since the move creates no descent on its
+left. So every value before <span class="math inline">a</span> is less
+than <span class="math inline">b</span>, and <span
+class="math inline">b</span> has <span class="math inline">a</span> as
+its only neighbour in <span class="math inline">G</span>. A matching of
+size <span class="math inline">M</span>, which equals the number of
+bottoms, covers every bottom, so every maximum matching uses the edge
+<span class="math inline">ab</span>. Deleting it leaves <span
+class="math inline">b</span> isolated and lowers <span
+class="math inline">M</span>. That move lowers both <span
+class="math inline">\mathop{\mathrm{Des}}</span> and <span
+class="math inline">M</span> and adds nothing to <span
+class="math inline">W</span>. Repeating, a route with <span
+class="math inline">W=0</span> is reached, since <span
+class="math inline">\mathop{\mathrm{Inv}}</span> falls at every
+move. ◻</p>
+</div>
+<div id="cor:blocks" class="corollary">
+<p><strong>Corollary 22</strong> (Two ordered groups that must cross).
+<em>Let <span class="math inline">p=(n+1,\dots,n+m,1,\dots,n)</span>,
+two increasing blocks with every cross pair inverted. Then <span
+class="math inline">U_{\min}(p)=\min(m,n)-1</span>, so <span
+class="math inline">S_{\min}(p)=2(\min(m,n)-1)</span>, and <span
+class="math inline">P(p)=2</span> when <span
+class="math inline">m,n\ge2</span>. A single route attains both minima.
+The number of routes is the number of standard Young tableaux of an
+<span class="math inline">m\times n</span> rectangle.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The line avoids <span class="math inline">321</span>,
+<span class="math inline">\mathop{\mathrm{LIS}}=\max(m,n)</span> and
+<span class="math inline">\mathop{\mathrm{Des}}=1</span>, so Theorem <a
+href="#thm:match" data-reference-type="ref"
+data-reference="thm:match">21</a> gives <span
+class="math inline">U_{\min}=m+n-\max(m,n)-1</span>. When <span
+class="math inline">m,n\ge2</span> the only first move raises the count
+to 2, and Theorem <a href="#thm:peak" data-reference-type="ref"
+data-reference="thm:peak">19</a> gives <span
+class="math inline">P\le2</span>. Suppose <span class="math inline">n\le
+m</span>. Move the first value of the low block to the front, then the
+second, and so on. Each such passage begins with one rise, from 1 to 2,
+except the last, which has no low value behind it. The count never
+exceeds 2 and there are <span class="math inline">n-1</span> rises. If
+<span class="math inline">m&lt;n</span> use the mirror route, moving
+high values to the right. The routes correspond to the ways of removing
+the <span class="math inline">mn</span> cells of the rectangle one
+corner at a time. ◻</p>
+</div>
+<div class="nutshell">
+<p>Put 5678 in front of 1234. Each group is in order and has no move to
+make alone. Every exchange is between a member of one group and a member
+of the other. At least 3 rises are needed however the crossing is done,
+one fewer than the size of the smaller group, and a careless route takes
+6. <em>The work is where they meet, and it belongs to neither
+alone.</em></p>
+</div>
+<div id="prop:mix" class="proposition">
+<p><strong>Proposition 23</strong> (Two groups mixed at random).
+<em>Interleave <span class="math inline">n</span> high and <span
+class="math inline">n</span> low values uniformly at random, keeping
+each group in its own order. Then <span
+class="math inline">\mathbb{E}[\mathop{\mathrm{Des}}]=n/2</span> and
+<span
+class="math display">\mathbb{E}[U_{\min}]=\frac{n+1}{2}-\frac{4^{n}}{2\binom{2n}{n}}=\frac
+n2-\frac{\sqrt{\pi n}}{2}+\frac12+O(n^{-1/2}).</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Such a line avoids <span
+class="math inline">321</span>. Write it as a word of ones (high) and
+zeros (low). An increasing subsequence consists of zeros from a prefix
+and ones from the rest, so <span
+class="math inline">\mathop{\mathrm{LIS}}=n+Z</span>, where <span
+class="math inline">Z</span> is the maximum over prefixes, the empty one
+included, of the number of zeros minus the number of ones. Theorem <a
+href="#thm:match" data-reference-type="ref"
+data-reference="thm:match">21</a> gives <span
+class="math inline">U_{\min}=n-Z-\mathop{\mathrm{Des}}</span>. Each of
+the <span class="math inline">2n-1</span> adjacent positions holds a one
+followed by a zero with probability <span
+class="math inline">n^2/\bigl(2n(2n-1)\bigr)</span>, so <span
+class="math inline">\mathbb{E}[\mathop{\mathrm{Des}}]=n/2</span>. By the
+reflection principle for a walk that returns to zero after <span
+class="math inline">2n</span> steps (Feller, 1968), <span
+class="math inline">\mathbb{P}(Z\ge
+j)=\binom{2n}{n+j}/\binom{2n}{n}</span> for <span
+class="math inline">j\ge1</span>, and summing gives <span
+class="math inline">\mathbb{E}[Z]=\bigl(4^n-\binom{2n}{n}\bigr)/\bigl(2\binom{2n}{n}\bigr)</span>.
+The asymptotic form follows from Stirling’s formula. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 24</em> (Cumulative cost and peak cost are different). In
+Corollary <a href="#cor:blocks" data-reference-type="ref"
+data-reference="cor:blocks">22</a> the least number of rises grows
+without bound while the least peak stays at 2. Section <a
+href="#sec:census" data-reference-type="ref"
+data-reference="sec:census">8</a> shows the same separation across all
+starts. Most starts that force a rise do not force a higher peak.</p>
+</div>
+<h2 id="what-pooled-records-determine">What pooled records
+determine</h2>
+<p>Suppose that only pooled records of a population of routes are kept.
+Three kinds of record are common. The first is the mean at each time.
+The second is the distribution at each time, a set of snapshots. The
+third is the joint distribution at consecutive times.</p>
+<div id="thm:snap" class="theorem">
+<p><strong>Theorem 25</strong> (Snapshot hierarchy). <em>Let <span
+class="math inline">X_0,\dots,X_L</span> be a random real sequence with
+fixed first value <span class="math inline">a</span> and last value
+<span class="math inline">b\le a</span>, and let <span
+class="math inline">\nu_k</span> be the distribution of <span
+class="math inline">X_k</span>. Let <span
+class="math inline">S_{\mathrm{mean}}</span> be the Surplus of the
+sequence <span class="math inline">\mathbb{E}[X_k]</span>, and let <span
+class="math inline">S_{\mathrm{snap}}</span> be the least expected
+Surplus over all random sequences with the same one-time distributions
+<span class="math inline">\nu_k</span>. Then <span
+class="math display">S_{\mathrm{mean}}\;\le\;S_{\mathrm{snap}}\;\le\;\mathbb{E}[S],
+\qquad
+S_{\mathrm{snap}}=\sum_{k=0}^{L-1}W_1(\nu_k,\nu_{k+1})-(a-b),</span>
+where <span class="math inline">W_1</span> is the 1-Wasserstein
+distance. For integer values with tails <span
+class="math inline">H_k(j)=\mathbb{P}(X_k\ge j)</span>, <span
+class="math display">S_{\mathrm{snap}}=2\sum_{k}\sum_{j}\max\bigl(0,H_{k+1}(j)-H_k(j)\bigr).</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For any coupling, <span
+class="math inline">\mathbb{E}|X_{k+1}-X_k|\ge
+W_1(\nu_k,\nu_{k+1})</span>, and the coupling in which every <span
+class="math inline">X_k</span> is the same quantile of its own
+distribution attains equality for all <span class="math inline">k</span>
+at once. Subtracting the common direct distance gives the formula and
+the right-hand inequality. The left-hand inequality is Theorem <a
+href="#thm:avg" data-reference-type="ref" data-reference="thm:avg">6</a>
+applied to the quantile coupling, whose mean is the same sequence <span
+class="math inline">\mathbb{E}[X_k]</span>. On the line <span
+class="math inline">W_1</span> is the integral of the absolute
+difference of the distribution functions (Vallender, 1974), which is
+<span class="math inline">\sum_j|H_{k+1}(j)-H_k(j)|</span> for integers.
+Summing over <span class="math inline">k</span> and using Lemma <a
+href="#lem:2u" data-reference-type="ref" data-reference="lem:2u">3</a>
+on each tail gives the last formula. ◻</p>
+</div>
+<div class="nutshell">
+<p>A photograph of a population at each moment is less than a film of
+each member. From 361542 the mean trace shows a Surplus of 0. The most
+careful reading of the photographs shows at least <span
+class="math inline">205/108</span>, close to 1.9. The true mean over the
+routes is <span class="math inline">377/108</span>, close to 3.5.
+<em>Many moments do not add up to one history.</em></p>
+</div>
+<div id="rem:upper" class="remark">
+<p><em>Remark 26</em> (The whole interval, and what the bound ranges
+over). The greatest expected Surplus consistent with the one-time
+distributions is obtained in the same way, with <span
+class="math inline">W_1</span> replaced by the largest transport cost
+between consecutive distributions. It is attained by giving each walker
+the quantile <span class="math inline">u</span> at even times and <span
+class="math inline">1-u</span> at odd times, since on the line the
+oppositely ordered coupling maximises <span
+class="math inline">\mathbb{E}|X-Y|</span>. Both bounds range over all
+real sequences with the given one-time distributions. They are not
+restricted to legal routes, and the least value may be below what any
+legal population can achieve.</p>
+</div>
+<p>For the start 361542 the three quantities are <span
+class="math inline">0</span>, <span
+class="math inline">205/108\approx1.90</span> and <span
+class="math inline">377/108\approx3.49</span> (the relevant Fig. of the paper), and
+the greatest value consistent with the snapshots is <span
+class="math inline">109/24\approx4.54</span>. The snapshots recover a
+little over half of the mean Surplus. Under the quantile coupling 57 of
+432 reconstructed walks never rise, while every real route does.</p>
+<div id="prop:nonid" class="proposition">
+<p><strong>Proposition 27</strong> (What is not determined).
+<em></em></p>
+<ol>
+<li><p><em><em>One-time distributions of the whole line do not fix the
+mean Surplus, even among legal routes.</em> There are two populations of
+five legal routes from <span class="math inline">251643</span> in which
+the same lines occur equally often at every step, with mean Surplus
+<span class="math inline">6/5</span> in one and <span
+class="math inline">8/5</span> in the other. The uniform population of
+all 77 routes from <span class="math inline">251643</span>, with mean
+Surplus <span class="math inline">118/77</span>, shares its one-time
+distributions of lines with populations of legal routes of mean Surplus
+<span class="math inline">116/77</span> and <span
+class="math inline">120/77</span>.</em></p></li>
+<li><p><em><em>Consecutive pairs fix the mean Surplus and not its
+distribution.</em> There are two populations of legal routes from <span
+class="math inline">54321</span> with identical joint distributions of
+<span class="math inline">(q_k,q_{k+1})</span> for every <span
+class="math inline">k</span>, in one of which the Surplus values are
+<span class="math inline">0</span> and <span
+class="math inline">4</span> and in the other <span
+class="math inline">2</span> and <span
+class="math inline">2</span>.</em></p></li>
+<li><p><em><em>No fixed number of observation times suffices.</em> For
+every <span class="math inline">r\ge1</span> there are two populations
+of legal routes from a common start that agree on the joint distribution
+of <span class="math inline">(q_{k_1},\dots,q_{k_r})</span> for every
+choice of <span class="math inline">r</span> times and have different
+distributions of Surplus.</em></p></li>
+<li><p><em><em>The size of the hidden part.</em> For a start <span
+class="math inline">w</span> with <span class="math inline">R</span>
+routes, whose reachable lines and moves form a graph with <span
+class="math inline">V</span> vertices and <span
+class="math inline">E</span> edges, the measures on routes that induce a
+given strictly positive flow on every edge form a set of dimension <span
+class="math inline">R-E+V-2</span>. This is <span
+class="math inline">2</span> for <span class="math inline">4321</span>,
+<span class="math inline">370</span> for <span
+class="math inline">361542</span> and <span
+class="math inline">646</span> for <span
+class="math inline">54321</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) After two moves from <span
+class="math inline">251643</span> the lines <span
+class="math inline">251364</span>, <span
+class="math inline">215634</span>, <span
+class="math inline">125643</span>, <span
+class="math inline">215463</span> and <span
+class="math inline">251436</span> can each be reached. In the first
+population they move next to <span class="math inline">215364</span>,
+<span class="math inline">125634</span>, <span
+class="math inline">125463</span>, <span
+class="math inline">215436</span> and <span
+class="math inline">251346</span> respectively, and in the second to
+<span class="math inline">251346</span>, <span
+class="math inline">215364</span>, <span
+class="math inline">125634</span>, <span
+class="math inline">125463</span> and <span
+class="math inline">215436</span>. Every one of these ten moves is
+legal, and the five lines reached are the same in both populations.
+Complete each route with a fixed way of reaching its line at step 2 and
+a fixed way of sorting its line at step 3. The same lines then occur
+equally often at every step. The Surplus values are <span
+class="math inline">2,2,0,0,2</span> and <span
+class="math inline">2,2,2,0,2</span>. For the second statement, remove
+one population from the uniform one and add the other. All weights
+remain non-negative.</p>
+<p>(b) The line <span class="math inline">53124</span> lies on routes
+from <span class="math inline">54321</span>. There is a legal way from
+<span class="math inline">54321</span> to <span
+class="math inline">53124</span> with no rise and one with one rise, and
+likewise from <span class="math inline">53124</span> to <span
+class="math inline">e</span>. Join the two prefixes to the two suffixes
+in the two possible ways. Each prefix and each suffix is used once in
+both populations, so every pair <span
+class="math inline">(q_k,q_{k+1})</span> occurs equally often in both.
+The Surplus values are <span class="math inline">\{0,4\}</span> when
+like is joined to like and <span class="math inline">\{2,2\}</span>
+otherwise. The means agree, as Corollary <a href="#cor:step"
+data-reference-type="ref" data-reference="cor:step">7</a> requires.</p>
+<p>(c) Take <span class="math inline">b=r+1</span> copies of <span
+class="math inline">2431</span> side by side, on disjoint intervals of
+values in increasing order. The start <span
+class="math inline">2431</span> has a route with no rise and a route
+with one rise, of the same length. Sort the copies one after another,
+choosing for copy <span class="math inline">j</span> the route given by
+a bit <span class="math inline">\epsilon_j</span>. Let one population
+draw <span class="math inline">(\epsilon_1,\dots,\epsilon_b)</span>
+uniformly from the strings of even parity, and the other from those of
+odd parity. Any <span class="math inline">r</span> of the bits are
+uniformly distributed in both populations. A set of <span
+class="math inline">r</span> observation times can depend on at most
+<span class="math inline">r</span> bits, since each time falls within
+the sorting of one copy and the earlier copies are already sorted
+whatever their bits were. So the two populations agree on all such
+observations. Their Surplus is <span
+class="math inline">2\sum_j\epsilon_j</span>, which is a multiple of 4
+in one population and not in the other.</p>
+<p>(d) The measures on routes form a simplex of dimension <span
+class="math inline">R-1</span>. The unit flows from <span
+class="math inline">w</span> to <span class="math inline">e</span> on a
+connected acyclic graph form a set of dimension <span
+class="math inline">E-V+1</span>, and every such flow is a mixture of
+routes (Ahuja et al., 1993). The map from route measures to edge flows
+is affine and onto, so its fibre over an interior point has dimension
+<span class="math inline">(R-1)-(E-V+1)</span>. ◻</p>
+</div>
+<div id="rem:element" class="remark">
+<p><em>Remark 28</em> (A ruler for one element). The local ruler is
+itself a pool. For a value <span class="math inline">v</span> let <span
+class="math inline">d_v(p)</span> be the number of descents of <span
+class="math inline">p</span> in which <span class="math inline">v</span>
+takes part, so that <span class="math inline">\sum_v
+d_v=2\mathop{\mathrm{Des}}</span>. The start <span
+class="math inline">125364</span> has two routes, through <span
+class="math inline">123564</span> and through <span
+class="math inline">125346</span>. Their global traces are both <span
+class="math inline">3,2,1,0</span> and their local traces are both <span
+class="math inline">2,1,1,0</span>. For the element 4 the traces are
+<span class="math inline">1,1,1,0</span> on the first route and <span
+class="math inline">1,0,1,0</span> on the second, with Surplus 0 and 2.
+The element 1 has the same neighbours at every step of both routes. Two
+histories can therefore agree on both collective rulers, be
+indistinguishable from where one element stands, and differ for another.
+An observer placed at element 1 who knows the rule, the start, the end
+and both collective traces, and who begins with equal belief in the two
+routes, still holds equal belief at the end. No amount of computation
+changes this, since nothing the observer receives differs between the
+routes.</p>
+</div>
+<div class="nutshell">
+<p>Complete photographs are still not the film. From 251643 there are
+two populations of legal routes that pass through exactly the same
+lines, equally often, at every step. Their members turned back by
+different amounts, with a mean Surplus of <span
+class="math inline">6/5</span> against <span
+class="math inline">8/5</span>. Closer in, the two routes from 125364
+agree on both collective counts at every step, and the element 4 has a
+setback on one and none on the other. <em>The whole can be fully known
+and one member’s path left open.</em></p>
+</div>
+<div class="remark">
+<p><em>Remark 29</em>. A measure on routes that is Markov in the full
+state is fixed by its consecutive-pair distributions, and the uniform
+measure is of this kind. The freedom in (b) to (d) is the freedom to
+depart from the Markov property while keeping the pooled record
+unchanged. Part (a) differs in kind. It shows that the one-time record
+does not even reveal whether the weighting was uniform. The construction
+in (c) is a finite instance of a known phenomenon for continuous
+processes (Föllmer et al., 2000).</p>
+</div>
+<h2 id="sec:census">Exact counts for every start</h2>
+<p>Table <a href="#tab:census" data-reference-type="ref"
+data-reference="tab:census">1</a> gives the census of every unsorted
+start of four to eight elements under the uniform measure. All counts
+are exact and use integer arithmetic.</p>
+<div id="tab:census">
+<table>
+<caption>Every start, every route, counted exactly under equal weights
+on routes.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><span class="math inline">n=4</span></th>
+<th style="text-align: right;"><span class="math inline">n=5</span></th>
+<th style="text-align: right;"><span class="math inline">n=6</span></th>
+<th style="text-align: right;"><span class="math inline">n=7</span></th>
+<th style="text-align: right;"><span class="math inline">n=8</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Unsorted starts</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">719</td>
+<td style="text-align: right;">5,039</td>
+<td style="text-align: right;">40,319</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Starts whose routes differ in local
+trace</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">674</td>
+<td style="text-align: right;">4,972</td>
+<td style="text-align: right;">40,223</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">of which the mean takes a fractional
+value</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">674</td>
+<td style="text-align: right;">4,972</td>
+<td style="text-align: right;">40,223</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Starts that force a rise</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">2,603</td>
+<td style="text-align: right;">26,112</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mean has less Surplus than every
+route</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">2,410</td>
+<td style="text-align: right;">25,505</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">snapshots allow less Surplus than every
+route</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">1,055</td>
+<td style="text-align: right;">14,374</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mean never rises at all</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">3,277</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a higher peak is also forced</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">898</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="res:mean" class="result">
+<p><strong>Computed result 1</strong> (The mean is smoother than any
+route). Among starts that force a rise, the equal-weight mean has less
+Surplus than the smoothest route in 50%, 80%, 93% and 98% of cases for
+<span class="math inline">n=5,6,7,8</span>. Under the random scheduler
+the corresponding counts for <span class="math inline">n=5,6,7</span>
+are 15, 231 and 2,508.</p>
+</div>
+<div class="result">
+<p><strong>Computed result 2</strong> (Snapshots are smoother than any
+route). The least Surplus consistent with the one-time distributions is
+below that of the smoothest route in 15%, 29%, 41% and 55% of starts
+that force a rise, for <span class="math inline">n=5,6,7,8</span>.</p>
+</div>
+<div id="res:frac" class="result">
+<p><strong>Computed result 3</strong> (No route walks the mean). For
+every unsorted start of three to eight elements in which the routes’
+local traces are not all the same, the equal-weight mean takes a
+non-integer value at some step. No route can then coincide with it.</p>
+</div>
+<div class="result">
+<p><strong>Computed result 4</strong> (Setbacks are common and overload
+is rare). At <span class="math inline">n=8</span>, 65% of unsorted
+starts force a rise and 2.2% force the local count above its starting
+value. Of the starts that force a rise, 97% admit a route that never
+exceeds the starting count.</p>
+</div>
+<div id="conj:frac" class="conjecture">
+<p><strong>Conjecture 30</strong> (Fractional mean). <em>For every <span
+class="math inline">n</span> and every start whose routes do not all
+have the same local trace, the equal-weight mean of the local count is
+not an integer at some step.</em></p>
+</div>
+<div id="prop:almost" class="proposition">
+<p><strong>Proposition 31</strong> (Almost every start has a mean that
+no route follows). <em>Let <span class="math inline">m=\lfloor
+n/3\rfloor</span>. For at least a share <span
+class="math inline">1-(m+1)/2^{m}</span> of the starts of <span
+class="math inline">n</span> elements, and for every measure that gives
+positive weight to every route, the mean local count two moves before
+the end lies strictly between 1 and 2. This share tends to 1.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A line <span class="math inline">q</span> can be
+reached from <span class="math inline">w</span> exactly when every pair
+of values inverted in <span class="math inline">q</span> is inverted in
+<span class="math inline">w</span> (Björner and Brenti, 2005, on the
+weak order). Divide the values into <span class="math inline">m</span>
+disjoint triples of consecutive values <span
+class="math inline">\{c,c+1,c+2\}</span>, and call a triple
+<em>turned</em> in <span class="math inline">w</span> if at least two of
+its three pairs are inverted, which means that its values appear in one
+of the orders <span class="math inline">231</span>, <span
+class="math inline">312</span> or <span class="math inline">321</span>.
+A turned triple has an inverted pair of consecutive values. It also has
+two inverted pairs that are the whole inversion set of a line, namely
+the line that is sorted except that the triple reads <span
+class="math inline">231</span> or <span class="math inline">312</span>.
+That line has two inversions and one descent. If two triples are turned,
+the line that is sorted except for one exchanged pair of consecutive
+values from each has two inversions and two descents. Both lines can
+then be reached, and each lies two moves before the end. Every line with
+two inversions has local count 1 or 2, so the mean at that step is
+strictly between them. In a uniformly random start each triple is turned
+with probability <span class="math inline">1/2</span>, independently,
+and the chance that fewer than two are turned is <span
+class="math inline">(m+1)/2^{m}</span>. ◻</p>
+</div>
+<p>The bound is 25% at six elements, 89% at eighteen and 99.9% at
+forty-two. It settles Conjecture <a href="#conj:frac"
+data-reference-type="ref" data-reference="conj:frac">30</a> for almost
+every start and leaves it open for the rest.</p>
+<div id="conj:limit" class="conjecture">
+<p><strong>Conjecture 32</strong> (The mean undercuts every route in the
+limit). <em>The share of forcing starts whose equal-weight mean has less
+Surplus than every route tends to 1 as <span
+class="math inline">n\to\infty</span>.</em></p>
+</div>
+<div class="nutshell">
+<p>Count every start of eight elements. Of the 26,112 that force every
+route to turn back, 25,505 have a mean smoother than the smoothest route
+available. For long lines the proposition shows that almost every start
+has a mean that no route can follow. What looks like an exception in a
+small system is the rule in a large one.</p>
+</div>
+<h2 id="sec:tracker">Averaging fed back</h2>
+<p>The array has no feedback, since a route does not change the walker.
+A second model, a scalar tracker, shows what changes when a pooled
+estimate is fed back into its own input. The first two lemmas are
+classical (Kalman, 1960; Muth, 1960; Harvey, 1989).</p>
+<p>A quantity takes a random step each moment, <span
+class="math inline">x_t=x_{t-1}+\omega_t</span>, and is seen through
+noise, <span class="math inline">y_t=x_t+v_t</span>, with independent
+mean-zero terms of variance <span class="math inline">Q&gt;0</span> and
+<span class="math inline">R&gt;0</span>. A tracker updates <span
+class="math inline">\hat x_t=\hat x_{t-1}+K(y_t-\hat x_{t-1})</span>
+with fixed gain <span class="math inline">0&lt;K\le1</span>. All
+statements are for its stationary state.</p>
+<div id="lem:gain" class="lemma">
+<p><strong>Lemma 33</strong> (Best gain). <em>The stationary error
+variance is <span class="math inline">\mathcal
+E(K)=\bigl((1-K)^2Q+K^2R\bigr)/\bigl(K(2-K)\bigr)</span>. It decreases
+on <span class="math inline">(0,K^{*}]</span> and increases on <span
+class="math inline">[K^{*},1]</span>, where <span
+class="math inline">K^{*}</span> is the root in <span
+class="math inline">(0,1)</span> of <span
+class="math inline">RK^2+QK-Q=0</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The error <span class="math inline">e_t=x_t-\hat
+x_t</span> satisfies <span
+class="math inline">e_t=(1-K)(e_{t-1}+\omega_t)-Kv_t</span>. Taking
+variances gives the formula, and <span class="math inline">\mathcal
+E&#39;(K)=2(RK^2+QK-Q)/\bigl(K(2-K)\bigr)^2</span>. ◻</p>
+</div>
+<div id="lem:drift" class="lemma">
+<p><strong>Lemma 34</strong> (Faster drift lowers the weight on the
+past). <em><span
+class="math inline">K^{*}=2/\bigl(1+\sqrt{1+4/\rho}\bigr)</span> with
+<span class="math inline">\rho=Q/R</span>. It increases strictly with
+<span class="math inline">\rho</span> and tends to 1. A tracker that
+reads the world once in every <span class="math inline">m</span> steps
+and holds its estimate between readings has best gain <span
+class="math inline">K^{*}(m\rho)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Divide the quadratic by <span
+class="math inline">R</span> and rationalise. Between readings <span
+class="math inline">m</span> independent steps accumulate, with variance
+<span class="math inline">mQ</span>. ◻</p>
+</div>
+<div id="lem:echo" class="lemma">
+<p><strong>Lemma 35</strong> (A tracker that hears its own echo).
+<em>Suppose the tracker observes <span
+class="math inline">y_t=(1-a)(x_t+v_t)+a\,\hat x_{t-1}</span> with <span
+class="math inline">0\le a&lt;1</span> and uses a gain <span
+class="math inline">0&lt;K\le1</span>. Its estimate follows the
+recursion of Lemma <a href="#lem:gain" data-reference-type="ref"
+data-reference="lem:gain">33</a> with gain <span
+class="math inline">K(1-a)</span>. Its least error over such gains is
+<span class="math inline">\mathcal E(K^{*})</span> when <span
+class="math inline">a\le1-K^{*}</span> and <span
+class="math inline">\mathcal E(1-a)&gt;\mathcal E(K^{*})</span> when
+<span class="math inline">a&gt;1-K^{*}</span>, and <span
+class="math inline">\mathcal E(1-a)\to\infty</span> as <span
+class="math inline">a\to1</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">y_t-\hat
+x_{t-1}=(1-a)(x_t+v_t-\hat x_{t-1})</span>, so the effective gain is
+<span class="math inline">K(1-a)\in(0,1-a]</span>. By Lemma <a
+href="#lem:gain" data-reference-type="ref"
+data-reference="lem:gain">33</a> the least error over that interval is
+at <span class="math inline">\min(K^{*},1-a)</span>. ◻</p>
+</div>
+<p>The largest share of echo that leaves the optimum attainable is <span
+class="math inline">1-K^{*}(\rho)</span>, which is 38% at <span
+class="math inline">\rho=1</span>, 8% at <span
+class="math inline">\rho=10</span> and 1% at <span
+class="math inline">\rho=100</span> (the relevant Fig. of the paperb).
+The cap <span class="math inline">K\le1</span> is what makes the limit
+bind. A tracker that knows which part of its input is echo can subtract
+it.</p>
+<div class="nutshell">
+<p>A thermometer that is shown part of its own last reading takes the
+echo for news and moves less than it appears to. There is a limit to the
+share of echo it can absorb and still track as well as possible. The
+limit is 38% when the world drifts as much as the readings are blurred,
+8% when it drifts ten times as much and 1% at a hundred times. The
+faster things change, the less of its own voice a pooled estimate can
+afford to hear.</p>
+</div>
+
+  </article>
+  <section id="reading">
+    <h2>Notes from the independent reading</h2>
+    <ul>
+      <li>All 24 numbered results were found correct, and both conjectures are marked as conjectures. The reader checked the results exhaustively for small lines with independent code.</li>
+      <li>What is not determined, part (a). The stated values hold when the line 215463 is reached through 215643, and the proof should say so.</li>
+      <li>Snapshot hierarchy. The statement should restrict to sequences taking finitely many values, or note that the averaging theorem holds for any integrable sequences.</li>
+      <li>Four proofs leave a short step to the reader, namely reversal symmetry, the count of routes for two groups, part (d) of what is not determined, and the criterion for the best gain of a tracker that reads at intervals.</li>
+      <li>These are changes of wording and completeness. None alters a result. They will go into the next version of the preprint.</li>
+
+    </ul>
+    <p class="note">The independent reader was an AI system given the text alone and asked to find faults, with its own code and none of mine. It is a real check and it is not peer review.</p>
+  </section>
+  <footer>
+    <p><img class="cmark" src="../ball.png" alt="&copy;" title="Copyright" width="14" height="14">2026 Alexander Sabine</p>
+  </footer>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

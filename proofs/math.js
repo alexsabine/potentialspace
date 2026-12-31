@@ -1,0 +1,2 @@
+addEventListener('load',function(){if(!window.katex)return;var M={'\\Des':'\\operatorname{Des}','\\Inv':'\\operatorname{Inv}','\\iDes':'\\operatorname{iDes}','\\LIS':'\\operatorname{LIS}','\\E':'\\mathbb{E}','\\Prob':'\\mathbb{P}'};
+[].forEach.call(document.querySelectorAll('span.math'),function(s){try{katex.render(s.textContent,s,{displayMode:s.classList.contains('display'),throwOnError:false,macros:M})}catch(e){}})});

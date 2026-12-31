@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Arrow of a Journey &middot; Proofs &middot; Potential Space</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="proofs.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<main class="wide proofs">
+  <header>
+    <p class="kicker"><a href="../">potentialspace.ai</a> &middot; <a href="./">Proofs</a></p>
+    <h1>The Arrow of a Journey</h1>
+    <p class="lede">Working note, draft of 31 December 2026. Counting, the arrow of time for a learner and its world, and the open box.</p>
+    <p class="by">Alexander Sabine. Not yet deposited. Source and check scripts are in the download.</p>
+  </header>
+  <section class="status-box">
+    <p class="status"><span>Proof written</span><span>Checked by computer</span><span>Read independently</span></p>
+    <p>Each numbered result on this page has a written proof, has been checked by computer on small cases, and has been read line by line by an independent reader. The reader's notes are <a href="#reading">at the foot of the page</a>. Numbers on this page may differ from those in the PDF. The names are the same.</p>
+  </section>
+  <article>
+<p>This note asks whether a line that sorts itself has a direction in
+time. Counting says no. Chance says yes, and by an exact amount. The
+theorems are proved for lines of every length and checked by computer
+for lines of two to eight values.</p>
+<h2 id="setting">Setting</h2>
+<p>A line is an arrangement of the values <span
+class="math inline">1,\dots,n</span>, with <span
+class="math inline">n\ge2</span>. A move exchanges two neighbours that
+are out of order. Write <span class="math inline">d(x)</span> for the
+number of neighbouring pairs of <span class="math inline">x</span> that
+are out of order and <span class="math inline">a(x)=n-1-d(x)</span> for
+the number that are in order. A line <span class="math inline">x</span>
+has <span class="math inline">d(x)</span> moves open to it, and <span
+class="math inline">a(x)</span> lines from which it can be reached in
+one move. Let <span class="math inline">R</span> be the reversed line
+and <span class="math inline">I</span> the sorted one. A
+<em>journey</em> is a sequence of moves from <span
+class="math inline">R</span> to <span class="math inline">I</span>.
+Every journey has <span class="math inline">N=n(n-1)/2</span> moves,
+since each move puts exactly one pair in order.</p>
+<p>For a line <span class="math inline">x</span> let <span
+class="math inline">x&#39;</span> be the line in which each value <span
+class="math inline">v</span> is replaced by <span
+class="math inline">n+1-v</span>. The <em>mirror</em> of a journey <span
+class="math inline">J=(x_0,\dots,x_N)</span> is <span
+class="math inline">J&#39;=(x_N&#39;,\dots,x_0&#39;)</span>.</p>
+<div id="l1" class="lemma">
+<p><strong>Lemma 1</strong> (The mirror). <em><span
+class="math inline">d(x&#39;)=a(x)</span>. A step from <span
+class="math inline">p</span> to <span class="math inline">q</span> is a
+move exactly when the step from <span class="math inline">q&#39;</span>
+to <span class="math inline">p&#39;</span> is a move. The mirror of a
+journey is therefore a journey, and mirroring is a one-to-one
+correspondence of the set of journeys with itself.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Replacing <span class="math inline">v</span> by <span
+class="math inline">n+1-v</span> turns every pair in order into a pair
+out of order and the reverse. If <span class="math inline">p</span> has
+neighbours <span class="math inline">u&gt;v</span> which the move
+exchanges, then <span class="math inline">q</span> has neighbours <span
+class="math inline">v,u</span> in those places, so <span
+class="math inline">q&#39;</span> has <span
+class="math inline">n+1-v&gt;n+1-u</span> there, and exchanging them
+gives <span class="math inline">p&#39;</span>. The converse is the same
+argument. Since <span class="math inline">R&#39;=I</span> and <span
+class="math inline">I&#39;=R</span>, the mirror of a journey runs from
+<span class="math inline">R</span> to <span
+class="math inline">I</span>. Mirroring twice returns the journey. ◻</p>
+</div>
+<h2 id="counting-has-no-arrow-and-still-has-a-direction">Counting has no
+arrow, and still has a direction</h2>
+<p>For a line <span class="math inline">q</span> let <span
+class="math inline">F(q)</span> be the number of ways on from <span
+class="math inline">q</span> to <span class="math inline">I</span>, its
+<em>futures</em>, and <span class="math inline">G(q)</span> the number
+of ways from <span class="math inline">R</span> into <span
+class="math inline">q</span>, its <em>pasts</em>.</p>
+<div id="t2" class="theorem">
+<p><strong>Theorem 2</strong> (Pasts and futures). <em></em></p>
+<ol>
+<li><p><em><span class="math inline">G(q)=F(q&#39;)</span>. The pasts of
+a line are the futures of its mirror.</em></p></li>
+<li><p><em>At a move from <span class="math inline">q</span> to <span
+class="math inline">r</span>, <span class="math inline">F(r)\le
+F(q)</span>, with <span class="math inline">F(r)&lt;F(q)</span> exactly
+when <span class="math inline">d(q)&gt;1</span>.</em></p></li>
+<li><p><em>At a move from <span class="math inline">q</span> to <span
+class="math inline">r</span>, <span class="math inline">G(r)\ge
+G(q)</span>, with <span class="math inline">G(r)&gt;G(q)</span> exactly
+when <span class="math inline">a(r)&gt;1</span>.</em></p></li>
+<li><p><em>For each <span class="math inline">t</span>, the sum of <span
+class="math inline">G(q)F(q)</span> over the lines <span
+class="math inline">q</span> that are <span class="math inline">t</span>
+moves from <span class="math inline">R</span> is the number of
+journeys.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) By Lemma <a href="#l1" data-reference-type="ref"
+data-reference="l1">1</a> the mirror sends the ways from <span
+class="math inline">R</span> into <span class="math inline">q</span>
+one-to-one onto the ways from <span class="math inline">q&#39;</span> to
+<span class="math inline">I</span>. (b) Put <span
+class="math inline">F(I)=1</span>. Every unsorted line has a move, and a
+sequence of moves that cannot be continued has reached <span
+class="math inline">I</span>, so <span class="math inline">F\ge1</span>.
+<span class="math inline">F(q)</span> is the sum of <span
+class="math inline">F</span> over the <span
+class="math inline">d(q)</span> lines one move on, and <span
+class="math inline">r</span> is one of them. (c) From any line other
+than <span class="math inline">R</span>, exchanging a pair in order
+leads back towards <span class="math inline">R</span>, so <span
+class="math inline">G\ge1</span>. <span class="math inline">G(r)</span>
+is the sum of <span class="math inline">G</span> over the <span
+class="math inline">a(r)</span> lines one move before <span
+class="math inline">r</span>, and <span class="math inline">q</span> is
+one of them. (d) Every journey passes through exactly one line at each
+distance from <span class="math inline">R</span>, and the journeys
+through <span class="math inline">q</span> number <span
+class="math inline">G(q)F(q)</span>. ◻</p>
+</div>
+<p><em>Reading.</em> With every move the ways on never become more and
+the ways by which the line could have come never become fewer. Each
+changes strictly unless only one move, or only one earlier line, is in
+question. What a line can still become narrows, and so does what it can
+tell of how it came. That is a direction. It is not an arrow. By (a) the
+count is the same from either end, and a tally of journeys cannot tell a
+film of a journey from its mirror.</p>
+<h2 id="the-scheduler">The scheduler</h2>
+<p>Now let the line choose. At each line the <em>random scheduler</em>
+takes one of the open moves with equal chance. This gives a random
+journey <span class="math inline">X_0,\dots,X_N</span>, and a journey
+<span class="math inline">J=(x_0,\dots,x_N)</span> has probability <span
+class="math display">P(J)=\prod_{t=0}^{N-1}\frac1{d(x_t)} .</span> A
+line <span class="math inline">q</span> lies exactly <span
+class="math inline">N-\mathrm{Inv}(q)</span> moves from <span
+class="math inline">R</span>, so the line determines the time. Every
+line has positive probability of being passed through, by the proof of
+Theorem <a href="#t2" data-reference-type="ref"
+data-reference="t2">2</a>. For a line <span class="math inline">q\neq
+R</span> let <span class="math inline">h(q)</span> be the entropy of the
+line before, <span class="math inline">X_{t-1}</span>, given that <span
+class="math inline">X_t=q</span>. Logarithms are natural.</p>
+<div id="t3" class="theorem">
+<p><strong>Theorem 3</strong> (The balance). <em>The uncertainty about
+the next line, given the present one, is <span class="math inline">\log
+d(X_t)</span>. The uncertainty about the line before satisfies <span
+class="math inline">h(q)\le\log a(q)</span>. Over the whole journey the
+two are equal in total, <span
+class="math display">\sum_{t=0}^{N-1}\mathbb{E}\log
+d(X_t)\;=\;\sum_{t=1}^{N}\mathbb{E}\,h(X_t)\;=\;H_n ,</span> where <span
+class="math inline">H_n</span> is the entropy of the journey.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The next line is uniform over <span
+class="math inline">d(X_t)</span> lines. The line before is one of <span
+class="math inline">a(q)</span> lines, and no law on <span
+class="math inline">a(q)</span> outcomes has entropy above <span
+class="math inline">\log a(q)</span>. For the totals, expand the entropy
+of <span class="math inline">(X_0,\dots,X_N)</span> by the chain rule in
+both orders. Forwards, <span class="math inline">X_0=R</span> is certain
+and the next line depends on the past through the present alone, which
+gives the first sum. Backwards, <span class="math inline">X_N=I</span>
+is certain. Given the present, the past and the future of a Markov chain
+are independent, so the law of <span class="math inline">X_{t-1}</span>
+given <span class="math inline">X_t,\dots,X_N</span> depends on <span
+class="math inline">X_t</span> alone. Since the line determines the
+time, the entropy of <span class="math inline">X_{t-1}</span> given
+<span class="math inline">X_t</span> is <span
+class="math inline">\mathbb{E}\,h(X_t)</span>, which gives the second
+sum. ◻</p>
+</div>
+<div id="t4" class="theorem">
+<p><strong>Theorem 4</strong> (The arrow). <em></em></p>
+<ol>
+<li><p><em>For every journey <span
+class="math inline">J=(x_0,\dots,x_N)</span>, <span
+class="math display">\frac{P(J)}{P(J&#39;)}\;=\;\prod_{t=1}^{N-1}\frac{a(x_t)}{d(x_t)}
+.</span></em></p></li>
+<li><p><em><span class="math inline">P(J)=P(J&#39;)</span> for every
+journey if and only if <span
+class="math inline">n\le3</span>.</em></p></li>
+<li><p><em>Let <span
+class="math inline">\sigma_n=\mathbb{E}\sum_{t=1}^{N-1}\log\dfrac{a(X_t)}{d(X_t)}</span>.
+Then <span class="math inline">\sigma_n\ge0</span>, and <span
+class="math inline">\sigma_n&gt;0</span> if and only if <span
+class="math inline">n\ge4</span>.</em></p></li>
+<li><p><em><span
+class="math inline">\sigma_n=\sum_{t=1}^{N}\mathbb{E}\bigl[\log
+a(X_t)-h(X_t)\bigr]</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) The mirror journey makes its moves from the lines
+<span class="math inline">x_N&#39;,\dots,x_1&#39;</span>, and <span
+class="math inline">d(x_t&#39;)=a(x_t)</span> by Lemma <a href="#l1"
+data-reference-type="ref" data-reference="l1">1</a>. So <span
+class="math inline">P(J&#39;)=\prod_{t=1}^{N}1/a(x_t)</span>. Divide,
+and use <span
+class="math inline">d(x_0)=d(R)=n-1=a(I)=a(x_N)</span>.</p>
+<p>(b) For <span class="math inline">n\le2</span> there is no line
+strictly between <span class="math inline">R</span> and <span
+class="math inline">I</span> on a journey or only one journey. For <span
+class="math inline">n=3</span> there are two journeys, and each of their
+inner lines has one pair in order and one out of order. Let <span
+class="math inline">n\ge4</span> and take the line <span
+class="math inline">x=(n,\dots,5,4,1,3,2)</span>, which for <span
+class="math inline">n=4</span> is <span class="math inline">4132</span>.
+It has a move at the pair <span class="math inline">4,1</span> and a
+move at the pair <span class="math inline">3,2</span>, and these do not
+share a place. The first gives <span
+class="math inline">y=(\dots,1,4,3,2)</span> and the second gives <span
+class="math inline">z=(\dots,4,1,2,3)</span>. Making the other move from
+each gives the same line <span
+class="math inline">w=(\dots,1,4,2,3)</span>. Counting pairs out of
+order, <span class="math inline">d(y)=d(z)+1</span>. Every line can be
+reached from <span class="math inline">R</span> and every line leads to
+<span class="math inline">I</span>, by the proof of Theorem <a
+href="#t2" data-reference-type="ref" data-reference="t2">2</a>. So there
+are two journeys that agree everywhere except that one passes through
+<span class="math inline">y</span> and the other through <span
+class="math inline">z</span>. By (a) their ratios differ by the factor
+<span class="math inline">a(y)d(z)/\bigl(d(y)a(z)\bigr)</span>, which is
+not 1, since <span class="math inline">a/d=(n-1-d)/d</span> falls
+strictly as <span class="math inline">d</span> grows and <span
+class="math inline">d(y)\ne d(z)</span>. Neither <span
+class="math inline">y</span> nor <span class="math inline">z</span> is
+<span class="math inline">R</span> or <span
+class="math inline">I</span>, so each is among the factors. The two
+ratios cannot both equal 1.</p>
+<p>(c) Put <span class="math inline">Q(J)=P(J&#39;)</span>. By Lemma <a
+href="#l1" data-reference-type="ref" data-reference="l1">1</a> this is a
+probability law on journeys. By (a), <span
+class="math inline">\sigma_n=\sum_J
+P(J)\log\bigl(P(J)/Q(J)\bigr)</span>, the divergence of <span
+class="math inline">P</span> from <span class="math inline">Q</span>. It
+is never negative and is zero only if <span
+class="math inline">P=Q</span>, which by (b) holds exactly when <span
+class="math inline">n\le3</span>.</p>
+<p>(d) Split the logarithm in (c) and apply Theorem <a href="#t3"
+data-reference-type="ref" data-reference="t3">3</a> to the sum of <span
+class="math inline">\mathbb{E}\log d(X_t)</span> over <span
+class="math inline">t=1,\dots,N-1</span>, which equals <span
+class="math inline">\sum_{t=1}^{N}\mathbb{E}\,h(X_t)-\log(n-1)</span>.
+Then use <span class="math inline">\log a(X_N)=\log(n-1)</span>. ◻</p>
+</div>
+<p><em>Reading.</em> Under the scheduler the next step is as open as it
+could be. Each open move is as likely as any other. The step before is
+not. By (d), <span class="math inline">\sigma_n</span> is exactly the
+amount by which the past is easier to recover than a count of the
+possible earlier lines would suggest. In the mirror film it is the other
+way about. There the line before is equally likely to be any of the
+possible ones, and the next step is partly given away. So a line that
+chooses with equal chance among the moves open to it now has an arrow. A
+line whose journeys are all weighted equally has none, although that too
+can be described as a rule for choosing. The arrow comes from this way
+of choosing, in which only the present is consulted.</p>
+<p>Part (c) also says something of where a journey spends its time. The
+sum is positive, so the odds of in order to out of order, taken on a
+logarithmic scale and added over the lines met along the way, favour
+order. By computation the plain difference <span
+class="math inline">a-d</span> summed over those lines also has a
+positive mean, of 0.33, 1.88, 5.62, 12.61 and 23.96 for <span
+class="math inline">n=4</span> to 8. That is not a consequence of
+(c).</p>
+<h2 id="numbers">Numbers</h2>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">n</span></th>
+<th style="text-align: right;">journeys</th>
+<th style="text-align: right;"><span class="math inline">H_n</span></th>
+<th style="text-align: right;"><span
+class="math inline">\sigma_n</span></th>
+<th style="text-align: right;">one film shows its direction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.693</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2.716</td>
+<td style="text-align: right;">0.231</td>
+<td style="text-align: right;">67%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">6.378</td>
+<td style="text-align: right;">1.031</td>
+<td style="text-align: right;">75%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">292<span>,</span>864</td>
+<td style="text-align: right;">11.898</td>
+<td style="text-align: right;">2.510</td>
+<td style="text-align: right;">87%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td
+style="text-align: right;">1<span>,</span>100<span>,</span>742<span>,</span>656</td>
+<td style="text-align: right;">19.452</td>
+<td style="text-align: right;">4.724</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td
+style="text-align: right;">48<span>,</span>608<span>,</span>795<span>,</span>688<span>,</span>960</td>
+<td style="text-align: right;">29.186</td>
+<td style="text-align: right;">7.711</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The last column supposes that an observer is shown a film or its
+mirror with equal chance. It is the chance that the observer, guessing
+by the ratio in Theorem <a href="#t4" data-reference-type="ref"
+data-reference="t4">4</a>(a), names its direction rightly. It was found
+by listing every journey. For four values no journey has the same
+probability as its mirror. For five values 244 of the 768 do, and for
+six 29<span>,</span>492 of the 292<span>,</span>864.</p>
+<p>One further fact was found by computation and is not proved. For
+lines of up to eight values the mean of <span
+class="math inline">d</span> at <span class="math inline">t</span> moves
+from <span class="math inline">R</span>, added to its mean at <span
+class="math inline">t</span> moves from <span
+class="math inline">I</span>, never exceeds <span
+class="math inline">n-1</span>. Under equal weights on journeys the two
+add to exactly <span class="math inline">n-1</span>, which follows from
+Lemma <a href="#l1" data-reference-type="ref" data-reference="l1">1</a>,
+since that law is unchanged by the mirror.</p>
+<h2 id="a-learner-and-its-world">A learner and its world</h2>
+<p>The same question can be put to a different model, a learner that
+follows a moving world. The world moves by <span
+class="math inline">x_t=x_{t-1}+w_t</span> and gives a reading <span
+class="math inline">x_t+v_t</span>, where <span
+class="math inline">w_t</span> and <span class="math inline">v_t</span>
+are independent with mean zero and variances <span
+class="math inline">Q&gt;0</span> and <span
+class="math inline">R&gt;0</span>, and are normally distributed. The
+learner keeps an estimate and revises it by <span
+class="math inline">\hat x_t=\hat x_{t-1}+g\,(x_t+v_t-\hat
+x_{t-1})</span>. The number <span class="math inline">g</span> is the
+weight given to what is new, and <span class="math inline">1-g</span> is
+the weight kept on the learner’s own past. At <span
+class="math inline">g=0</span> the learner is shown only itself and does
+not move. At <span class="math inline">g=1</span> the learner is
+replaced by each reading and keeps nothing. A film records the steps of
+the world and of the learner, <span class="math inline">(w_t,u_t)</span>
+with <span class="math inline">u_t=\hat x_t-\hat x_{t-1}</span>. Its
+arrow <span class="math inline">\sigma(g)</span> is the limit of <span
+class="math inline">1/T</span> times the divergence of the law of <span
+class="math inline">T</span> consecutive frames, in the steady state,
+from the law of the same frames in reverse order. It is in natural units
+for each step. In this section <span class="math inline">Q</span>, <span
+class="math inline">R</span> and <span class="math inline">a</span> have
+the meanings given here and not those of earlier sections.</p>
+<div id="t5" class="theorem">
+<p><strong>Theorem 5</strong> (The arrow lies between). <em>Let <span
+class="math inline">0\le g&lt;2</span>.</em></p>
+<ol>
+<li><p><em><span class="math inline">\sigma(0)=0</span>, and for <span
+class="math inline">0&lt;g&lt;2</span> <span
+class="math display">\sigma(g)=\frac QR\cdot\frac{(1-g)^2}{g}
+.</span></em></p></li>
+<li><p><em>The film is the same in law as its reversal exactly when
+<span class="math inline">g=0</span> or <span
+class="math inline">g=1</span>.</em></p></li>
+<li><p><em>At the fixed gain <span class="math inline">K</span> that
+makes the learner’s steady error least, <span
+class="math inline">\sigma=K(1-K)</span>. This is at most <span
+class="math inline">\tfrac14</span>, with equality when <span
+class="math inline">K=\tfrac12</span>, which is when <span
+class="math inline">Q/R=\tfrac12</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> At <span class="math inline">g=0</span>, <span
+class="math inline">u_t=0</span> and the film is a sequence of
+independent steps of the world, which is the same backwards. Let <span
+class="math inline">0&lt;g&lt;2</span> and <span
+class="math inline">a=1-g</span>, so <span
+class="math inline">|a|&lt;1</span>. With <span
+class="math inline">e_t=x_t-\hat x_t</span> one has <span
+class="math inline">e_t=a(e_{t-1}+w_t)-gv_t</span> and <span
+class="math inline">u_t=g(e_{t-1}+w_t+v_t)</span>. Writing <span
+class="math inline">B</span> for the shift by one step, these give <span
+class="math inline">u=\frac{g}{1-aB}\bigl(w+(1-B)v\bigr)</span>. In the
+steady state the film is a stationary normal process. With <span
+class="math inline">z=e^{-i\omega}</span> its spectral density has
+entries <span class="math inline">S_{ww}=Q</span>, <span
+class="math inline">S_{uw}=gQ/(1-az)</span> and <span
+class="math inline">S_{uu}=g^2\bigl(Q+|1-z|^2R\bigr)/|1-az|^2</span>.
+The reversed film has the conjugate density <span
+class="math inline">\bar S</span>, and the divergence for each step
+between two such processes with equal determinants is <span
+class="math inline">\frac1{4\pi}\int_{-\pi}^{\pi}\bigl(\operatorname{tr}\bar
+S^{-1}S-2\bigr)d\omega</span>. Here <span
+class="math inline">\operatorname{tr}\bar
+S^{-1}S-2=4(\operatorname{Im}S_{uw})^2/\det S</span>, with <span
+class="math inline">\operatorname{Im}S_{uw}=-gQa\sin\omega/|1-az|^2</span>
+and <span class="math inline">\det S=g^2QR|1-z|^2/|1-az|^2</span>. Since
+<span class="math inline">\sin^2\omega/|1-z|^2=\cos^2(\omega/2)</span>,
+the integrand is <span
+class="math inline">2(Q/R)a^2(1+\cos\omega)/(1-2a\cos\omega+a^2)</span>.
+The mean over <span class="math inline">\omega</span> of <span
+class="math inline">1/(1-2a\cos\omega+a^2)</span> is <span
+class="math inline">1/(1-a^2)</span> and that of <span
+class="math inline">\cos\omega/(1-2a\cos\omega+a^2)</span> is <span
+class="math inline">a/(1-a^2)</span>. Their sum is <span
+class="math inline">1/(1-a)=1/g</span>, which gives (a). The density
+<span class="math inline">S</span> is singular at <span
+class="math inline">\omega=0</span>. The integrand stays bounded there,
+and the formula has been confirmed against exact divergences for finite
+runs of frames. For (b), the integrand is never negative and vanishes
+for every <span class="math inline">\omega</span> only when <span
+class="math inline">a=0</span>. Then <span class="math inline">S</span>
+is real, the covariances of the film and of its reversal agree, and two
+normal processes of mean zero with the same covariances have the same
+law. For <span class="math inline">a\ne0</span> the rate is positive, so
+the laws differ. At <span class="math inline">g=0</span> the error does
+not enter the film, so its want of a steady state does no harm. For (c),
+the best gain satisfies <span class="math inline">K^2=(Q/R)(1-K)</span>,
+so <span class="math inline">\sigma=K(1-K)</span>. ◻</p>
+</div>
+<p><em>Reading.</em> There are two ways for this film to have no arrow.
+In one the learner meets nothing but itself. In the other it keeps
+nothing of itself. Between them there is an arrow, and for the learner
+that learns best it is the weight on what is new multiplied by the
+weight on what is kept. It is greatest when the two are equal. I add two
+cautions. The arrow does not rise gently from zero as contact begins. By
+(a) the slightest contact gives a large arrow to a learner that holds
+hard to its past, since the measure does not depend on the size of the
+learner’s steps. A learner with <span class="math inline">g</span> above
+1, which overshoots each reading, also has an arrow, so the two points
+without one do not bound it. The model also differs from the line, and
+the word mirror is used differently in each. This theorem is checked
+numerically by <code>check_between.py</code>.</p>
+<h2 id="any-learner-and-the-line-again">Any learner, and the line
+again</h2>
+<p>Half of Theorem <a href="#t5" data-reference-type="ref"
+data-reference="t5">5</a> does not depend on the model at all. At <span
+class="math inline">g=1</span> the learner there is <span
+class="math inline">f(X_t,\xi_t)</span> with <span
+class="math inline">\xi_t=v_t-v_{t-1}</span>, a stationary normal
+process of one dimension, which is always the same backwards.</p>
+<div id="t7" class="theorem">
+<p><strong>Theorem 6</strong> (No memory or no contact, no arrow).
+<em>Let a world <span class="math inline">X_t</span> be a stationary
+process that is the same in law backwards, and that the learner does not
+affect. Let a learner be <span
+class="math inline">L_t=f(L_{t-1},X_t,\xi_t)</span>, where the process
+<span class="math inline">\xi_t</span> is independent of the world, and
+the learner’s starting value is independent of the world and of the
+<span class="math inline">\xi_t</span>. The film is taken in a steady
+state of the pair. The same in law backwards means that for every <span
+class="math inline">T</span> the law of <span
+class="math inline">T</span> consecutive frames equals the law of the
+same frames in reverse order.</em></p>
+<ol>
+<li><p><em><em>No memory.</em> If <span class="math inline">f</span>
+does not depend on <span class="math inline">L_{t-1}</span>, and <span
+class="math inline">\xi_t</span> is a stationary process that is the
+same in law backwards, the film <span
+class="math inline">(X_t,L_t)</span> is the same in law backwards.
+Independent <span class="math inline">\xi_t</span> with a common law are
+one such case.</em></p></li>
+<li><p><em><em>No contact.</em> If <span class="math inline">f</span>
+does not depend on <span class="math inline">X_t</span> and the
+learner’s own process is stationary, the world and the learner are
+independent, and the film is the same in law backwards exactly when the
+learner’s own process is. A learner that does not move is one such
+case.</em></p></li>
+</ol>
+<p><em>An arrow that the pair has and neither has alone therefore needs
+both memory and contact.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) The pair <span
+class="math inline">(X_t,\xi_t)</span> is the same in law backwards,
+since its two parts are independent and each is. The film is a function
+of this pair taken frame by frame, so it is the same backwards too. (b)
+The learner is a function of its starting value and of the <span
+class="math inline">\xi_t</span>, all independent of the world. The law
+of the film is then the product of the two laws, and a product is
+unchanged by reversal exactly when each factor is. The world’s is, by
+hypothesis. ◻</p>
+</div>
+<p>The theorem says what is needed and not what suffices. For what
+suffices I return to the line. Let the world be a ruler, a ranking of
+<span class="math inline">n</span> items, in which at each tick with
+chance one half two items of adjacent rank, chosen with equal chance
+among the <span class="math inline">n-1</span> such pairs, exchange
+ranks. This world is the same backwards. The line either stays as it
+was, with chance <span class="math inline">1-g</span>, or with chance
+<span class="math inline">g</span> is made afresh from the present
+ruler, as a draw from the steady state of sorting with occasional
+misreadings, so that it keeps nothing. The ruler moves first at each
+tick, and the arrow is in natural units for each tick. The film records
+ruler and line at each tick. Its arrow was computed exactly.</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">g</span></th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">0.05</th>
+<th style="text-align: right;">0.1</th>
+<th style="text-align: right;">0.25</th>
+<th style="text-align: right;">0.5</th>
+<th style="text-align: right;">0.75</th>
+<th style="text-align: right;">0.9</th>
+<th style="text-align: right;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">three items, 10% misread</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.181</td>
+<td style="text-align: right;">0.271</td>
+<td style="text-align: right;">0.226</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">three items, 25% misread</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.037</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">0.035</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">four items, 10% misread</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">0.290</td>
+<td style="text-align: right;">0.368</td>
+<td style="text-align: right;">0.284</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.035</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The arrow is zero at both ends, as Theorem <a href="#t7"
+data-reference-type="ref" data-reference="t7">6</a> requires, and
+positive at every value tried between. Here it does rise from zero as
+contact begins, unlike the arrow of Theorem <a href="#t5"
+data-reference-type="ref" data-reference="t5">5</a>. A second dial gives
+the same shape. Let the line make <span class="math inline">m</span>
+sorting attempts at each tick, each on one neighbouring pair. With no
+attempts the arrow is zero. For four items with 10% misread it is 0.319
+at one attempt, 0.213 at three, 0.037 at eight, and below 0.001 from
+nineteen onwards, by which point the line is in effect remade at each
+tick. A line that never looks has no arrow, and a line that sorts so
+much that it keeps nothing has none. The arrow belongs to a line that
+keeps pace only in part. These figures are computed by
+<code>check_blend_line.py</code> for three and four items. They are a
+computation and not a theorem.</p>
+<h2 id="the-open-box">The open box</h2>
+<p>In Sections 1 to 4 the values were fixed before the journey began. I
+now leave the box open. Lines may have any length, beginning with the
+empty line. A step is either a move, as before, or an <em>arrival</em>,
+in which a new item enters at any place with any rank among those
+present, and the others keep their order. Two arrivals that give the
+same line count as one step, and where an arrival can be described in
+more than one way the statements below hold for each description. A
+<em>past</em> of a line is a sequence of steps from the empty line to
+it. Write <span class="math inline">m</span> for the length of a line
+and <span class="math inline">\mathrm{Inv}</span> for its number of
+pairs out of order.</p>
+<div id="t6" class="theorem">
+<p><strong>Theorem 7</strong> (The open box). <em></em></p>
+<ol>
+<li><p><em><em>What is in order stays in order.</em> No step puts out of
+order two items that stand in order.</em></p></li>
+<li><p><em><em>A finite past.</em> Every past of a line <span
+class="math inline">q</span> has exactly <span
+class="math inline">m</span> arrivals and at most <span
+class="math inline">m(m-1)/2-\mathrm{Inv}(q)</span> moves, and this
+number is attained. The pasts of a line are finite in
+number.</em></p></li>
+<li><p><em><em>An unbounded future.</em> Every line has a step open to
+it, so no line is final, and the lines that can be reached from a given
+line are infinite in number.</em></p></li>
+<li><p><em><em>More after than before.</em> A line of length <span
+class="math inline">m\ge1</span> has <span
+class="math inline">m^2+1+d</span> lines one step after it and at most
+<span class="math inline">2m-1</span> lines one step before it. Every
+line has more lines after it than before it.</em></p></li>
+<li><p><em><em>No mirror.</em> There is no map of the lines to
+themselves, one-to-one or not, that sends each step from <span
+class="math inline">p</span> to <span class="math inline">q</span> to a
+step from the image of <span class="math inline">q</span> to the image
+of <span class="math inline">p</span>.</em></p></li>
+<li><p><em><em>Pasts grow with order.</em> Every move strictly increases
+the number of pasts. The reversed line of any length has exactly one
+past.</em></p></li>
+<li><p><em><em>The cost of what is new.</em> An arrival into a line of
+length <span class="math inline">m</span>, with <span
+class="math inline">p</span> items to its left and <span
+class="math inline">r</span> items smaller than it, creates at least
+<span class="math inline">|p-r|</span> and at most <span
+class="math inline">\min(p+r,\,2m-p-r)</span> pairs out of order. Into a
+line in order it creates exactly <span
+class="math inline">|p-r|</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) A move exchanges one pair that is out of order,
+and an arrival leaves the order of the others as it was. (b) Only
+arrivals lengthen a line, each by one. The <span
+class="math inline">j</span>th arrival joins <span
+class="math inline">j-1</span> items and so creates at most <span
+class="math inline">j-1</span> pairs out of order, which gives at most
+<span class="math inline">m(m-1)/2</span> in all. Each move removes
+exactly one such pair and <span
+class="math inline">\mathrm{Inv}(q)</span> remain, which bounds the
+moves. Let each arrival enter at the front with the highest rank, giving
+the reversed line, and then make moves to <span
+class="math inline">q</span>, which can be done by Section 2. That
+attains the bound. A line has finitely many lines one step before it and
+every past has at most <span class="math inline">m+m(m-1)/2</span>
+steps, so the pasts are finite in number. (c) An arrival is always
+possible, and it leads to a longer line. (d) The lines got from a line
+of length <span class="math inline">m</span> by one arrival number <span
+class="math inline">m^2+1</span>. This is a standard fact about
+arrangements, and I have confirmed it for every line of up to seven.
+There are <span class="math inline">(m+1)^2</span> choices of place and
+rank, and some coincide, as when the new item enters beside an item of
+adjacent rank. The moves add <span class="math inline">d</span> further
+lines. One step before, there are <span class="math inline">a</span>
+lines by undoing a move and at most <span class="math inline">m</span>
+by removing an item, and <span class="math inline">a\le m-1</span>. Then
+<span class="math inline">m^2+1&gt;2m-1</span> for every <span
+class="math inline">m\ge1</span>, and the empty line has one line after
+it and none before. (e) By (c) the empty line begins a sequence of steps
+of any length. Such a map would turn it into a sequence of steps of any
+length ending at the image of the empty line. By (b) the sequences of
+steps into a line of length <span class="math inline">m</span> have at
+most <span class="math inline">m+m(m-1)/2</span> steps. (f) Let a move
+lead from <span class="math inline">q</span> to <span
+class="math inline">r</span>. Every past of <span
+class="math inline">q</span> followed by that move is a past of <span
+class="math inline">r</span>. The line got by removing an item from
+<span class="math inline">r</span> has a past, and following it by the
+arrival gives a past of <span class="math inline">r</span> that does not
+end with a move. So <span class="math inline">r</span> has more pasts
+than <span class="math inline">q</span>. The reversed line cannot be
+reached by a move, and removing any of its items gives the reversed line
+one shorter, so by induction it has one past. (g) Let <span
+class="math inline">s</span> be the number of smaller items to the left
+of the new one. The larger items to its left number <span
+class="math inline">p-s</span> and the smaller items to its right number
+<span class="math inline">r-s</span>, so it creates <span
+class="math inline">p+r-2s</span> pairs out of order. Since <span
+class="math inline">\max(0,p+r-m)\le s\le\min(p,r)</span> the bounds
+follow. In a line in order the <span class="math inline">p</span> items
+on the left are the <span class="math inline">p</span> smallest, so
+<span class="math inline">s=\min(p,r)</span>. ◻</p>
+</div>
+<p>Three consequences follow at once.</p>
+<p><em>The arrow is total.</em> In the closed box a film run backwards
+is not a journey either. Relabelling by the mirror makes it one, and the
+arrow of Section 3 measures what is left. In the open box there is no
+such relabelling, by (e). A film run backwards shows a step that is not
+allowed, so under any rule for choosing among the allowed steps it has
+probability zero.</p>
+<p><em>Openness can be shown and closure cannot.</em> One arrival shows
+the box to be open. No finite film without an arrival proves it to be
+closed, since the same film is possible in an open box in which nothing
+has yet arrived. Under a given rule a long film without arrivals may
+make openness improbable. It cannot rule it out.</p>
+<p><em>What is new costs its distance from where it belongs.</em> By (g)
+an item that arrives at its own place in an ordered line costs nothing.
+If place and rank are chosen independently, each with equal chance among
+its <span class="math inline">m+1</span> possibilities, the mean cost of
+an arrival into an ordered line of length <span
+class="math inline">m</span> is <span
+class="math inline">m(m+2)/\bigl(3(m+1)\bigr)</span>, about a third of
+the length. A line that grows by such arrivals, and returns to order
+before each, must do more work for each one the longer it becomes. A
+line whose arrivals come within a fixed distance of where they belong
+needs only a fixed amount.</p>
+<p><em>Reading.</em> The symmetry of pasts and futures in Section 2 was
+made by closing the box. With the box open the past is finite and
+settled, the future is unbounded, and each line has more ways on than
+ways in. The counts of (f) run as before. For lines of six, the line in
+order has 375<span>,</span>348<span>,</span>920 pasts and the reversed
+line has one. Order is where the most pasts meet and can no longer be
+told apart.</p>
+<p><em>The limit.</em> The open box is still a box. I wrote the rule
+that says what may arrive, and the set of all lines of all lengths is
+fixed by that rule, although it is infinite. A model can show what
+follows if a world is open. It cannot show that the world is open, and
+each attempt to model openness closes it again one level up. The theorem
+is checked for lines of up to seven, and the counts of pasts for lines
+of up to six, by <code>check_open.py</code>.</p>
+<h2 id="what-is-and-is-not-claimed">What is and is not claimed</h2>
+<p>The theorems are proved for every <span class="math inline">n</span>.
+The script <code>check_arrow.py</code>, which uses the standard library
+alone, confirms each statement for <span class="math inline">n=2</span>
+to <span class="math inline">8</span>, and for <span
+class="math inline">n\le6</span> confirms the formula in Theorem <a
+href="#t4" data-reference-type="ref" data-reference="t4">4</a>(a) on
+every journey. Each section except Section 6 has had one independent
+reading. The readers found no false theorem. They found one faulty step
+of proof and several overstatements, which are corrected here. The
+mirror rests on a classical symmetry of the order on arrangements, and
+the use of the divergence between a process and its reversal to measure
+an arrow of time is standard in statistical physics. A first search,
+which read abstracts and not whole papers, found the following. That the
+divergence between a series and its reversal measures irreversibility,
+and bounds entropy production from below, is established (Roldán and
+Parrondo, 2012). That a normal process in several parts is the same
+backwards exactly when its spectral density is real is also known. There
+is a body of work in stochastic thermodynamics on sensing and learning
+which relates what a system learns of a signal to what it dissipates,
+some of it for linear models and the Kalman–Bucy filter (Still and
+others, 2012; Barato, Hartich and Seifert, 2014; Horowitz and Sandberg,
+2014; Hartich, Barato and Seifert, 2016; Goldt and Seifert, 2017).
+Theorem <a href="#t5" data-reference-type="ref"
+data-reference="t5">5</a> belongs beside that work and uses its standard
+tools. I did not find the formula of Theorem <a href="#t5"
+data-reference-type="ref" data-reference="t5">5</a>(a), the product
+<span class="math inline">K(1-K)</span>, the results on the sorting
+line, or the open box. Those papers must be read in full before anything
+here is called new, and Hartich, Barato and Seifert (2016) in
+particular, which reports a bound of one half in a linear model that may
+be related to the quarter found here.</p>
+<p>The model is a line of numbers. That a learner’s time has a direction
+for the same reason is a reading and not a result. The reading I would
+offer is narrow. What is settled constrains what comes next, the next
+step is open, and the record of the way is partly kept in where one
+stands. Nothing here speaks to where what is new comes from.</p>
+
+  </article>
+  <section id="reading">
+    <h2>Notes from the independent reading</h2>
+    <ul>
+      <li>An earlier independent reading covered Sections 1 to 4, Theorem 5 and the open box. Its corrections were made before this draft.</li>
+      <li>A second reading covered the theorem on memory and contact, which is Theorem 6. It found that part (b) needed the learner's starting value to be independent of the world, and that part (a) could be stated for any noise that is the same backwards, which is what the case g = 1 of Theorem 5 needs. Both changes are in the text above.</li>
+      <li>The table after Theorem 6 was reproduced to three decimal places. The arrow falls below 0.001 from nineteen attempts, which corrects an earlier figure of twenty-one.</li>
+
+    </ul>
+    <p class="note">The independent reader was an AI system given the text alone and asked to find faults, with its own code and none of mine. It is a real check and it is not peer review.</p>
+  </section>
+  <footer>
+    <p><img class="cmark" src="../ball.png" alt="&copy;" title="Copyright" width="14" height="14">2026 Alexander Sabine</p>
+  </footer>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>

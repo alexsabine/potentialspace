@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting at the Edges, Good-Enough Adaptation and Holding &middot; Proofs &middot; Potential Space</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="proofs.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<main class="wide proofs">
+  <header>
+    <p class="kicker"><a href="../">potentialspace.ai</a> &middot; <a href="./">Proofs</a></p>
+    <h1>Meeting at the Edges, Good-Enough Adaptation and Holding</h1>
+    <p class="lede">Working note, draft of 31 December 2026.</p>
+    <p class="by">Alexander Sabine. Not yet deposited. Source and check scripts are in the download.</p>
+  </header>
+  <section class="status-box">
+    <p class="status"><span>Proof written</span><span>Checked by computer</span><span>Read independently</span></p>
+    <p>Each numbered result on this page has a written proof, has been checked by computer on small cases, and has been read line by line by an independent reader. The reader's notes are <a href="#reading">at the foot of the page</a>. Numbers on this page may differ from those in the PDF. The names are the same.</p>
+  </section>
+  <article>
+<p>This note records three results and the checks made on them. Each is
+exact within a simple model. What they suggest for teaching is
+interpretation, and I mark it as such. Nothing here has been tried with
+children.</p>
+<h2 id="meeting-at-the-edges">Meeting at the edges</h2>
+<p>A line is an arrangement of the values <span
+class="math inline">1,\dots,n</span>. A move exchanges two neighbours
+that are out of order. <span
+class="math inline">\operatorname{Des}</span> counts the neighbouring
+pairs that are out of order. A rise is a move that leaves <span
+class="math inline">\operatorname{Des}</span> larger, and I call it a
+setback. <span class="math inline">L</span> is the length of the longest
+run of values, not necessarily neighbours, that already stand in
+increasing order. So <span class="math inline">n-L</span> is the least
+number of values that must be moved for the line to be sorted.</p>
+<div id="t1" class="theorem">
+<p><strong>Theorem 1</strong> (What is in order stays in order). <em>Two
+values that stand in order are never exchanged and never fall out of
+order. Any set of values in increasing order therefore keeps its order
+on every route, whatever else the line contains and however many such
+sets there are.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A move exchanges one pair that is out of order and
+alters the relative order of no other pair. ◻</p>
+</div>
+<div id="l2" class="lemma">
+<p><strong>Lemma 2</strong>. <em>Let a move exchange neighbours <span
+class="math inline">a&gt;b</span>. (i) <span
+class="math inline">\operatorname{Des}</span> changes by <span
+class="math inline">-1</span>, plus one if the left neighbour lies
+strictly between <span class="math inline">b</span> and <span
+class="math inline">a</span>, plus one if the right neighbour does. (ii)
+<span class="math inline">L</span> rises by 0 or 1. (iii) If the move
+does not lower <span class="math inline">\operatorname{Des}</span>, it
+leaves <span class="math inline">L</span> unchanged.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (i) Write the four places as <span
+class="math inline">x,a,b,y</span>, which become <span
+class="math inline">x,b,a,y</span>. The middle pair ceases to be a
+descent. The left pair becomes one exactly when <span
+class="math inline">b&lt;x&lt;a</span>, and the right pair exactly when
+<span class="math inline">b&lt;y&lt;a</span>. (ii) By Theorem <a
+href="#t1" data-reference-type="ref" data-reference="t1">1</a> an
+increasing run stays increasing, so <span class="math inline">L</span>
+does not fall. Removing <span class="math inline">a</span> from an
+increasing run of the new line leaves an increasing run of the old one,
+so <span class="math inline">L</span> rises by at most 1. (iii) Suppose
+the new line has an increasing run <span class="math inline">I</span>
+longer than any in the old. It contains both <span
+class="math inline">b</span> and <span class="math inline">a</span>,
+since otherwise it was increasing before. If the left neighbour <span
+class="math inline">x</span> lies between them, then <span
+class="math inline">x</span> is not in <span
+class="math inline">I</span>, since it stands immediately to the left of
+<span class="math inline">b</span> and exceeds it. Replace <span
+class="math inline">b</span> by <span class="math inline">x</span> in
+<span class="math inline">I</span>. The members of <span
+class="math inline">I</span> before <span class="math inline">b</span>
+are smaller than <span class="math inline">b</span> and stand to the
+left of <span class="math inline">x</span>, so the result is increasing,
+has the same length, and omits <span class="math inline">b</span>. It
+was therefore increasing in the old line, a contradiction. If the right
+neighbour <span class="math inline">y</span> lies between them, it is
+likewise not in <span class="math inline">I</span>, and <span
+class="math inline">a</span> is replaced by <span
+class="math inline">y</span> in the same way. ◻</p>
+</div>
+<div id="t3" class="theorem">
+<p><strong>Theorem 3</strong> (A floor on setbacks from any start).
+<em>From any line <span class="math inline">p</span>, every route to the
+sorted line has at least <span
+class="math display">n-L(p)-\operatorname{Des}(p)</span>
+setbacks.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Each move removes exactly one pair out of order, so
+every route ends at the sorted line. <span class="math inline">L</span>
+must rise from <span class="math inline">L(p)</span> to <span
+class="math inline">n</span> and rises by at most 1 at a move, so at
+least <span class="math inline">n-L(p)</span> moves raise it. By
+Lemma <a href="#l2" data-reference-type="ref"
+data-reference="l2">2</a>(iii) each of them lowers <span
+class="math inline">\operatorname{Des}</span>. By Lemma <a href="#l2"
+data-reference-type="ref" data-reference="l2">2</a>(i) each move changes
+<span class="math inline">\operatorname{Des}</span> by <span
+class="math inline">-1</span>, <span class="math inline">0</span> or
+<span class="math inline">1</span>, and <span
+class="math inline">\operatorname{Des}</span> ends at 0, so its falls
+exceed its rises by <span
+class="math inline">\operatorname{Des}(p)</span>. ◻</p>
+</div>
+<div id="t4" class="theorem">
+<p><strong>Theorem 4</strong> (Several ordered groups). <em>Let a line
+consist of <span class="math inline">k</span> groups of sizes <span
+class="math inline">m_1,\dots,m_k\ge1</span>, standing one after another
+from left to right, each in increasing order, and such that every value
+of an earlier group exceeds every value of a later one. (a) No move ever
+exchanges two members of the same group. (b) Every route has at least
+<span class="math display">n-k-\max_i m_i+1 \;=\; \sum_i
+(m_i-1)-\bigl(\max_i m_i-1\bigr)</span> setbacks.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) is Theorem <a href="#t1"
+data-reference-type="ref" data-reference="t1">1</a>. (b) An increasing
+run cannot take values from two groups, so <span
+class="math inline">L=\max_i m_i</span>, and <span
+class="math inline">\operatorname{Des}=k-1</span>. Apply Theorem <a
+href="#t3" data-reference-type="ref" data-reference="t3">3</a>. ◻</p>
+</div>
+<p><em>Checks.</em> Lemma <a href="#l2" data-reference-type="ref"
+data-reference="l2">2</a> holds at all 158<span>,</span>323 moves from
+lines of two to eight values. Theorem <a href="#t3"
+data-reference-type="ref" data-reference="t3">3</a> holds from all
+46<span>,</span>232 such lines, and the floor is the true least number
+of setbacks from 43<span>,</span>518 of them. For ordered groups the
+floor in Theorem <a href="#t4" data-reference-type="ref"
+data-reference="t4">4</a> is attained in every one of 386 cases
+computed, covering two to five groups and up to ten values. For two
+groups the floor is <span class="math inline">\min(m_1,m_2)-1</span>,
+and that it is attained is proved in my earlier paper on the
+self-sorting array, as the theorem on two ordered groups. For more
+groups it is a conjecture.</p>
+<p><em>Reading.</em> The floor equals one setback for each member after
+the first in every group but the largest. For three or more groups it is
+not proved that this many suffice. Nothing a group had already put in
+order is undone by the meeting. The floor in Theorem <a href="#t3"
+data-reference-type="ref" data-reference="t3">3</a> needs no groups at
+all. It holds from wherever a line happens to start, which is what
+allows somebody else to apply it to their own case.</p>
+<h2 id="the-band-between-mirroring-and-impingement">The band between
+mirroring and impingement</h2>
+<p>The world moves as <span
+class="math inline">x_t=x_{t-1}+\omega_t</span> with <span
+class="math inline">\operatorname{Var}\omega_t=Q</span>, so <span
+class="math inline">\sqrt Q</span> is the size of its step. A tutor
+shows the learner <span class="math display">y_t=\hat
+x_{t-1}+\varepsilon_t\,(x_t+v_t-\hat x_{t-1}),\qquad
+\operatorname{Var}v_t=R,</span> which is the learner’s own expectation
+mixed with a share <span class="math inline">\varepsilon_t</span> of the
+world. I call <span class="math inline">\varepsilon_t</span> the tutor’s
+failure. At <span class="math inline">\varepsilon=0</span> the tutor
+mirrors the learner perfectly. Here <span
+class="math inline">\varepsilon_t\ge0</span>. The learner moves a
+fraction <span class="math inline">0\le\kappa_t\le1</span> of the way to
+what it is shown. Its error variance <span class="math inline">P</span>
+then obeys <span class="math inline">P_t=(1-g)^2(P_{t-1}+Q)+g^2R</span>
+with <span class="math inline">g=\kappa_t\varepsilon_t</span>. The
+surprise <span class="math inline">y_t-\hat x_{t-1}</span> has root mean
+square <span class="math inline">\varepsilon_t\sqrt{P_{t-1}+Q+R}</span>.
+The learner tolerates a root mean square surprise of at most <span
+class="math inline">\tau</span>. Write <span
+class="math inline">u(P)=(P+Q)/\sqrt{P+Q+R}</span>, which increases with
+<span class="math inline">P</span>.</p>
+<div id="t5" class="theorem">
+<p><strong>Theorem 5</strong> (The band of good-enough adaptation).
+<em></em></p>
+<ol>
+<li><p><em>At error <span class="math inline">P</span> a failure is
+tolerable exactly when <span
+class="math inline">\varepsilon\le\tau/\sqrt{P+Q+R}</span>, and it
+allows the best possible step exactly when <span
+class="math inline">\varepsilon\ge(P+Q)/(P+Q+R)</span>. A failure with
+both properties exists if and only if <span
+class="math inline">u(P)\le\tau</span>. As <span
+class="math inline">P</span> falls, the lower limit falls and the upper
+limit rises.</em></p></li>
+<li><p><em>Among tolerable courses fixed in advance from the same
+starting error, the one that takes at each step the gain <span
+class="math inline">g=\min\bigl((P+Q)/(P+Q+R),\,\tau/\sqrt{P+Q+R}\bigr)</span>
+has the least error at every time.</em></p></li>
+<li><p><em>If <span class="math inline">\tau&gt;\sqrt Q</span>, that
+course brings any learner inside the band in finitely many steps. The
+learner then stays inside, and its error converges to the best
+attainable, where the band is not empty. Until the band is reached the
+failure <span class="math inline">\varepsilon_t</span> rises at every
+step. If <span class="math inline">\tau=\sqrt Q</span> the error falls
+to the best attainable from outside and the band is reached only in the
+limit.</em></p></li>
+<li><p><em>If <span class="math inline">\tau&lt;\sqrt Q</span>, a
+learner who starts outside the band never enters it. The error converges
+to a value above the best attainable, the one where <span
+class="math inline">u(P)=(Q+\tau^2)/(2\tau)</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) The first condition is the bound on surprise. The
+step is best when <span class="math inline">g</span> equals <span
+class="math inline">(P+Q)/(P+Q+R)</span>, which minimises the quadratic,
+and <span class="math inline">g</span> can be any value up to <span
+class="math inline">\varepsilon</span>. The two conditions are
+compatible when <span
+class="math inline">(P+Q)/(P+Q+R)\le\tau/\sqrt{P+Q+R}</span>. (b) Let
+<span class="math inline">f(P)</span> be the least next error over
+tolerable gains. For fixed <span class="math inline">g</span> the next
+error increases with <span class="math inline">P</span>, and the set of
+tolerable gains shrinks as <span class="math inline">P</span> grows, so
+<span class="math inline">f</span> is non-decreasing. By induction the
+course that is lowest at each step stays lowest. (c) and (d) Outside the
+band the gain is <span class="math inline">\tau/\sqrt{P+Q+R}</span> and
+<span class="math inline">P_t-P_{t-1}=Q+\tau^2-2\tau u(P_{t-1})</span>.
+Outside the band <span class="math inline">u&gt;\tau</span>, so when
+<span class="math inline">\tau&gt;\sqrt Q</span> the error falls by more
+than <span class="math inline">\tau^2-Q&gt;0</span> at each step and the
+band is reached. The failure <span
+class="math inline">\tau/\sqrt{P+Q+R}</span> rises as <span
+class="math inline">P</span> falls. Inside the band the best step is
+<span class="math inline">k(P)=(P+Q)-u(P)^2</span>, which increases with
+<span class="math inline">P</span> and has a fixed point <span
+class="math inline">P^*</span> with <span
+class="math inline">u(P^*)=\sqrt Q&lt;\tau</span>. If <span
+class="math inline">P\ge P^*</span> then <span
+class="math inline">k(P)\le P</span>, and if <span
+class="math inline">P&lt;P^*</span> then <span
+class="math inline">k(P)&lt;P^*</span>. Either way <span
+class="math inline">u(k(P))\le\tau</span>, so the learner stays inside,
+and <span class="math inline">P_t</span> converges to <span
+class="math inline">P^*</span>, which is the best attainable error. For
+(d), write <span class="math inline">s=P+Q</span> and <span
+class="math inline">m(P)=P+Q+\tau^2-2\tau u(P)</span> for the step
+outside the band. The slope of <span class="math inline">u</span> in
+<span class="math inline">s</span> is <span
+class="math inline">(s+2R)/\bigl(2(s+R)^{3/2}\bigr)</span>, which
+decreases, and at the edge of the band <span
+class="math inline">s_b</span> one has <span
+class="math inline">\tau=s_b/\sqrt{s_b+R}</span>. So for <span
+class="math inline">s\ge s_b</span> the slope of <span
+class="math inline">2\tau u</span> is at most <span
+class="math inline">1-R^2/(s_b+R)^2&lt;1</span>, and <span
+class="math inline">m</span> increases with slope strictly between 0 and
+1. If the band is empty the same bound holds for all <span
+class="math inline">s\ge Q</span>. With <span
+class="math inline">P_b</span> the error at the edge, <span
+class="math inline">m(P)&gt;m(P_b)=P_b+Q-\tau^2&gt;P_b</span> for <span
+class="math inline">P&gt;P_b</span>, so a learner outside stays outside,
+and <span class="math inline">P_t</span> converges to the one fixed
+point of <span class="math inline">m</span>. There <span
+class="math inline">u=(Q+\tau^2)/(2\tau)&gt;\sqrt Q</span>, so the limit
+exceeds the best attainable error. ◻</p>
+</div>
+<p><em>Checks.</em> With <span class="math inline">Q=0.04</span> and
+<span class="math inline">R=1</span> the world’s step is 0.2. At
+tolerances 0.1 and 0.19 the learner never enters the band and its error
+settles at 0.243 and 0.1813, above the best of 0.1810. Starting from an
+error of 24, at 0.21, 0.3 and 0.6 it enters after 33, 19 and 8 steps and
+approaches the best, with the failure rising at every step before entry.
+The course in (b) did at least as well as 2<span>,</span>000 random
+tolerable courses. A simulation gave a root mean square surprise of
+0.302 against a tolerance of 0.3, which is within sampling error.</p>
+<p><em>Reading.</em> Too little failure is mirroring and too much is
+impingement. The band between them is my proposed formal reading of what
+Winnicott called good-enough adaptation, in which a carer adapts almost
+completely at first and then fails the child by degrees. It is not a
+reading of his potential space. Potential space is an area of play and
+of creative apperception, in which the question of what was made and
+what was found is left unasked, and the model here is concerned only
+with coming to know a world that is already there. Nothing in this note
+models the origin of what is new. The band is reached in finite time
+exactly when the learner can bear more than a surprise the size of the
+world’s own step. Graduated failure is not assumed. It is what the best
+tolerable course looks like until the band is reached. Inside the band
+the tutor’s failure is held only to an interval. If the learner’s
+estimate is also altered <span class="math inline">s</span> times
+between contacts with the world, each time by an independent error of
+variance <span class="math inline">\sigma^2</span>, the error behaves as
+if <span class="math inline">Q</span> were <span
+class="math inline">Q+s\sigma^2</span>, by the argument of Theorem <a
+href="#t6" data-reference-type="ref" data-reference="t6">6</a>(b), and
+the tolerance required becomes <span
+class="math inline">\sqrt{Q+s\sigma^2}</span>. A faster loop asks the
+learner to bear more.</p>
+<h2 id="holding">Holding</h2>
+<p>A learner and a holder take the same readings <span
+class="math inline">x_t+v_t</span> of the world above. Between readings
+each alters its own estimate by an independent error, of variance <span
+class="math inline">C_L</span> for the learner and <span
+class="math inline">C_H</span> for the holder. I call this churn. Each
+uses its best gain, and neither hears the other unless that is said. All
+statements are for the steady state, with error measured just after a
+reading. Write <span class="math inline">\mathcal P(q)</span> for the
+least error of a tracker of a world with step variance <span
+class="math inline">q</span>, the positive root of <span
+class="math inline">P^2+qP-qR=0</span>, which increases with <span
+class="math inline">q</span>.</p>
+<div id="t6" class="theorem">
+<p><strong>Theorem 6</strong> (Slower systems hold faster ones).
+<em></em></p>
+<ol>
+<li><p><em>In the steady state, no estimate formed from the states of
+the learner and the holder has mean square error below <span
+class="math inline">\mathcal P(Q)</span>.</em></p></li>
+<li><p><em>Alone, the learner has error <span
+class="math inline">\mathcal P(Q+C_L)</span>. If it takes the holder’s
+estimate as its own after each reading, it has error <span
+class="math inline">\mathcal P(Q+C_H)</span>. This is an improvement if
+and only if <span class="math inline">C_H&lt;C_L</span>. A holder
+without churn restores everything, since the error is then <span
+class="math inline">\mathcal P(Q)</span>.</em></p></li>
+<li><p><em>Let <span class="math inline">a</span> and <span
+class="math inline">b</span> be the error variances of learner and
+holder and <span class="math inline">c</span> their covariance. Unless
+<span class="math inline">C_L=C_H=0</span>, the best blend of the two
+estimates gives the holder the weight <span
+class="math inline">(a-c)/(a+b-2c)=C_L/(C_L+C_H)</span>, which exceeds
+one half if and only if <span
+class="math inline">C_H&lt;C_L</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (a) Both states are functions of the readings and of
+churn that is independent of the world and of the noise in the readings.
+Given the readings they carry nothing further about <span
+class="math inline">x_t</span>. The noise is normal, so the best
+estimate from the readings is the conditional mean, with error <span
+class="math inline">\mathcal P(Q)</span>. (b) Churn of variance <span
+class="math inline">C</span> between readings acts on the error as an
+added step of the world, so the tracker behaves as one following a world
+with step variance <span class="math inline">Q+C</span>. (c) The
+variance of the blend with weight <span
+class="math inline">\lambda</span> on the holder is <span
+class="math inline">(1-\lambda)^2a+\lambda^2b+2\lambda(1-\lambda)c</span>,
+a quadratic with its minimum at <span
+class="math inline">(a-c)/(a+b-2c)</span>. Let <span
+class="math inline">k</span> and <span class="math inline">h</span> be
+one minus the gains of learner and holder. In the steady state <span
+class="math inline">a=(1-k)R=k(a+Q+C_L)</span> and <span
+class="math inline">b=(1-h)R=h(b+Q+C_H)</span>, and <span
+class="math inline">c=kh(c+Q)+(1-k)(1-h)R</span>. Subtracting, <span
+class="math inline">(a-c)(1-kh)=kh\,C_L</span> and <span
+class="math inline">(b-c)(1-kh)=kh\,C_H</span>, which gives the weight
+<span class="math inline">C_L/(C_L+C_H)</span>. ◻</p>
+</div>
+<p><em>Checks.</em> With <span class="math inline">Q=0.04</span>, <span
+class="math inline">R=1</span> and <span
+class="math inline">C_L=0.5</span> the learner alone has error 0.513 and
+the floor is 0.181. Taking the estimate of a holder with churn 0, 0.05,
+0.25, 0.5 and 1 gives 0.181, 0.258, 0.413, 0.513 and 0.625. The best
+blend gives 0.181, 0.256, 0.379, 0.435 and 0.476, with weights 1, 0.909,
+0.667, 0.5 and 0.333 on the holder.</p>
+<p><em>Reading.</em> Holding adds no knowledge of the world. It gives
+back what the learner’s own restlessness erased, and a holder can do
+this to the degree that it is the slower of the two. A holder as
+restless as the learner is worth exactly half the weight, and one more
+restless is worth less. Relying wholly on a holder who is not slower
+gains nothing.</p>
+<h2 id="a-first-bridge-between-the-two-models">A first bridge between
+the two models</h2>
+<p>Sections 2 and 3 concern a tracker and Section 1 a sorting array. I
+tried to state the tracker’s themes inside the array itself. Part of
+this worked.</p>
+<p><em>Tolerance.</em> Let a line of two ordered groups, the larger of
+size <span class="math inline">M</span> and the smaller of size <span
+class="math inline">\mu</span>, be allowed at most <span
+class="math inline">b</span> setbacks. In all eight pairs of sizes
+computed, up to five and five, the least error it can reach, counted as
+pairs still out of order, is <span class="math display">M(\mu-b)\ \text{
+for } b\le\mu-2,\qquad 0\ \text{ for } b\ge\mu-1 .</span> With no
+setback allowed the line cannot move at all. The formula is consistent
+with each setback allowed carrying one member of the smaller group the
+whole way across. Below the floor of Theorem <a href="#t4"
+data-reference-type="ref" data-reference="t4">4</a> the line settles
+short of order, as the learner of Theorem <a href="#t5"
+data-reference-type="ref" data-reference="t5">5</a>(d) settles short of
+the best error. I have not proved the formula.</p>
+<p><em>One at a time.</em> From every line of three to seven values
+there is a route on which <span
+class="math inline">\operatorname{Des}</span> never stands more than one
+above its starting value, and such a route exists among those with the
+fewest setbacks. Setbacks can be taken singly. Since every route has the
+same number of moves, taking them singly costs no time. That some route
+keeps <span class="math inline">\operatorname{Des}</span> within one of
+its starting value is already proved for lines of every length, as the
+peak bound in my earlier paper on the self-sorting array. That such a
+route can also have the fewest setbacks is found here by exhaustive
+search up to seven values and is a conjecture beyond.</p>
+<p><em>A world that moves.</em> Let the order aimed at change, one pair
+of adjacent values exchanging roles at a time. (i) Each such change
+alters the count of pairs out of order by exactly one. (ii) It alters
+the local picture, by which I mean the whole list of neighbour
+comparisons, exactly when the two values stand next to each other, and
+then at one place only. Any third value is smaller than both or larger
+than both, so its comparison with either is the same. Over all lines of
+length <span class="math inline">n</span> the share of changes that show
+locally is therefore exactly <span class="math inline">2/n</span>. (iii)
+A line that makes at least one move for each change in the world never
+falls further behind, and one that starts in order stays within one
+exchange of it. Statements (i) to (iii) are proved by inspection of one
+exchange and checked exhaustively. In simulation with twelve values the
+threshold is sharp. At one change or fewer to each move the mean error
+was 0. At 2, 3, 4 and 8 changes to each move it was 4.5, 8.1, 11.2 and
+18.8 out of a possible 66. A line that refused every setback did worse
+once the world outran it, with 10.7, 14.0, 16.4 and 21.8.</p>
+<p><em>More on what is not seen.</em> Statement (ii) was checked on all
+3<span>,</span>219<span>,</span>686 changes to lines of two to nine
+values, and the share <span class="math inline">2/n</span> was exact at
+every length. A line in order sees every change. The share then falls
+until the line is half disordered and rises again in the same way
+beyond. For eight values it is 100% at no error, 76% at one pair out of
+order, 43% at four and 22% at fourteen, which is half of the possible
+disorder. A fully reversed line also sees every change. A line that is
+moderately behind is the least able to see the world move. An unseen
+change is not lost. In a line of twelve kept at a steady level of
+disorder, an unseen change for the worse showed itself after a median of
+3 further moves and at most 12. If the world changes by any two values
+exchanging roles, and not only adjacent ones, 29% of changes to a line
+of seven still leave the local picture untouched. The script is
+<code>check_unseen_change.py</code>.</p>
+<p><em>What this does and does not join.</em> Contact with a moving
+world, a limit on what can be borne and the taking of setbacks singly
+can all be stated in the array, with a threshold in each case.
+Mirroring, the band and holding have not been rebuilt there. The two
+models remain two, with more in common than before.</p>
+<h2 id="where-the-results-turn-round">Where the results turn round</h2>
+<p>I tried to build reasonable cases in which the opposite holds,
+changing one assumption at a time. Six were found. The script is
+<code>opposite_cases.py</code>.</p>
+<ol>
+<li><p><em>If the aim is the learner’s comfort, perfect mirroring is
+best.</em> A tutor that seeks the least surprise for the learner should
+fail it not at all. Surprise is then zero and the error about the world
+grows without limit, to 5.0 after a hundred steps from a starting error
+of 1, against 0.18 on the best course. Everything in Section 2 assumes
+that the aim is knowledge of the world.</p></li>
+<li><p><em>If the limit on surprise is a cost and not a wall, abrupt
+failure can be best.</em> Showing the whole world at once gave a total
+error of 8.8 over forty steps against 141 for the graduated course.
+Graduated failure is better only if each unit of excess surprise costs
+more than about 6 units of error. The theorem shows what follows from a
+limit. It does not show that there is one.</p></li>
+<li><p><em>If the learner cannot temper its own step, the best failure
+rises and then falls.</em> It rose from 0.06 to 0.25 and settled at
+0.18. Failure that rises until it is complete belongs to a world read
+without noise, or to a learner who has taken over the tempering from the
+tutor.</p></li>
+<li><p><em>In a world that does not change, the failure needed shrinks
+towards nothing.</em> It was 0.96 at the first step, 0.10 at the tenth
+and 0.01 at the hundredth. A lasting need for the tutor to fail comes
+from the world moving.</p></li>
+<li><p><em>A holder can be too slow.</em> Theorem <a href="#t6"
+data-reference-type="ref" data-reference="t6">6</a> assumes that the
+holder responds as well as it can. A steady holder that responds too
+little is worse than no holder. Against a learner whose error alone is
+0.51, holders with gains of 0.05, 0.03 and 0.02 had errors of 0.40, 0.65
+and 0.98. Steadiness helps. Sluggishness does not.</p></li>
+<li><p><em>A restless holder with readings of its own does help.</em>
+With separate readings a holder four times as restless as the learner
+still brought the error from 0.51 to 0.31. Theorem <a href="#t6"
+data-reference-type="ref" data-reference="t6">6</a> concerns a holder
+who witnesses the same events.</p></li>
+</ol>
+<p>Theorem <a href="#t1" data-reference-type="ref"
+data-reference="t1">1</a> has a condition of the same kind. Nothing in
+order is undone provided that all parties mean the same thing by order.
+Two groups ordered by different criteria are outside it.</p>
+<p>Three things survived every attempt. A learner cannot know more of
+the world than its contact with the world supplied. Holding by one who
+shares the learner’s readings adds no knowledge. Where the criterion of
+order is shared, what is in order stays in order.</p>
+<h2 id="what-is-and-is-not-claimed">What is and is not claimed</h2>
+<p>The three results are proved within their models and checked by the
+scripts <code>check_groups.py</code> and <code>check_band.py</code>,
+which use the standard library alone. The proofs have been read by one
+independent reader, whose corrections are included. The quantity <span
+class="math inline">n-L-\operatorname{Des}</span> already appears in my
+earlier paper on the self-sorting array, where it is proved to be the
+exact least number of setbacks for lines with no three values in
+decreasing order. Theorem <a href="#t3" data-reference-type="ref"
+data-reference="t3">3</a> shows that it remains a floor for every line,
+by a shorter argument, and Theorem <a href="#t4"
+data-reference-type="ref" data-reference="t4">4</a> applies it to three
+or more groups, which that earlier result does not cover. A first search
+of the literature found the ingredients and not the floor itself. The
+search was brief. The models have one quantity, Gaussian noise and a
+mean square tolerance. The readings for teaching are interpretation.
+They show that graduated failure, good-enough adaptation and holding
+have exact counterparts in these models. They do not show how any child
+learns.</p>
+
+  </article>
+  <section id="reading">
+    <h2>Notes from the independent reading</h2>
+    <ul>
+      <li>No result was found false. Theorems 1, 3 and 4 and the lemma were found sound.</li>
+      <li>The proofs of Theorem 5(c) and (d) did not show that a learner inside the band stays inside, or that one outside stays outside and converges. Both arguments have been added.</li>
+      <li>Theorem 6(a) was true only in the steady state and now says so. The weight in Theorem 6(c), first reported as computed only, has been proved.</li>
+      <li>A sentence that said the share of visible changes falls steadily was wrong. It falls to the half-way point and rises again, and the text now says this.</li>
+      <li>The tolerance formula, the fewest setbacks taken one at a time, and attainment of the floor for three or more groups are computed and not proved. The text marks each as such.</li>
+
+    </ul>
+    <p class="note">The independent reader was an AI system given the text alone and asked to find faults, with its own code and none of mine. It is a real check and it is not peer review.</p>
+  </section>
+  <footer>
+    <p><img class="cmark" src="../ball.png" alt="&copy;" title="Copyright" width="14" height="14">2026 Alexander Sabine</p>
+  </footer>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="math.js"></script>
+</body>
+</html>
