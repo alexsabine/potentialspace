@@ -15,9 +15,11 @@ p{margin:0 0 1rem}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.about{display:grid;grid-template-columns:7.2rem 1fr;gap:1.5rem;align-items:start}
+.about img{width:100%;height:auto;display:block;border-radius:3px;filter:saturate(.82);margin-top:.35rem}
 .papers{list-style:none;margin:0;padding:0}
 .papers li{margin:0 0 1.05rem}
 .papers a{display:block;font-size:1.06rem;line-height:1.35}
 .papers span{display:block;color:var(--soft);font-size:.82rem;font-family:ui-sans-serif,system-ui,sans-serif;margin-top:.15rem}
 footer{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.2rem;color:var(--soft);font-size:.8rem;font-family:ui-sans-serif,system-ui,sans-serif}
-@media (max-width:480px){html{font-size:17px}h1{font-size:2.3rem}main{padding-top:3rem}}
+@media (max-width:480px){html{font-size:17px}h1{font-size:2.3rem}main{padding-top:3rem}.about{grid-template-columns:5.4rem 1fr;gap:1.1rem}}
