@@ -41,7 +41,7 @@
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;kick()}).observe(host);
     return true;
   }
-  function size(){var r=cv.getBoundingClientRect(),o=orb.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);bR=o.width/2;gl.uniform2f(U.C,(o.left-r.left+bR)*d,(r.bottom-o.top-bR)*d);gl.uniform1f(U.G,bR*d)}
+  function size(){var r=cv.getBoundingClientRect(),o=orb.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);bR=8;gl.uniform2f(U.C,(o.left-r.left+o.width/2)*d,(r.bottom-o.top-o.height/2)*d);gl.uniform1f(U.G,bR*d)}
   function turn(ax,ay,az){var th=Math.hypot(ax,ay,az);if(th<1e-7)return;var x=ax/th,y=ay/th,z=az/th,c=Math.cos(th),sn=Math.sin(th),k=1-c,r=[c+x*x*k,x*y*k-z*sn,x*z*k+y*sn,y*x*k+z*sn,c+y*y*k,y*z*k-x*sn,z*x*k-y*sn,z*y*k+x*sn,c+z*z*k],o=O,m=[];
     for(var i=0;i<3;i++)for(var j=0;j<3;j++)m[i*3+j]=r[i*3]*o[j]+r[i*3+1]*o[3+j]+r[i*3+2]*o[6+j];
     var a0=Math.hypot(m[0],m[1],m[2]);m[0]/=a0;m[1]/=a0;m[2]/=a0;var dd=m[0]*m[3]+m[1]*m[4]+m[2]*m[5];m[3]-=dd*m[0];m[4]-=dd*m[1];m[5]-=dd*m[2];var a1=Math.hypot(m[3],m[4],m[5]);m[3]/=a1;m[4]/=a1;m[5]/=a1;m[6]=m[1]*m[5]-m[2]*m[4];m[7]=m[2]*m[3]-m[0]*m[5];m[8]=m[0]*m[4]-m[1]*m[3];O=m}
@@ -57,7 +57,7 @@
   function kick(){if(ready&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
   function wake(b){
     if(orb)orb.classList.remove('lit');orb=b;
-    if(still||!init()){b.classList.add('found');return}
+    if(!init()){b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn');return}
     size();orb.classList.add('lit');w=[3.5,15,5];kick()}
   balls.forEach(function(b,i){
     b.addEventListener('click',function(){
