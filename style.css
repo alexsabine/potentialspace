@@ -2,7 +2,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#171613;--ink:#ebe6dc;--soft:#a39c8e;--line:#35322c;--link:#e0a57c}}
 *{box-sizing:border-box}
 html{font-size:18px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.6}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.6}
 main{max-width:38rem;margin:0 auto;padding:4.5rem 1.4rem 3rem}
 header{margin-bottom:3.2rem}
 .kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 1.2rem}
@@ -17,9 +17,18 @@ a:hover{text-decoration-thickness:2px}
 a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
 .about{display:grid;grid-template-columns:7.2rem 1fr;gap:1.5rem;align-items:start}
 .about img{width:100%;height:auto;display:block;border-radius:3px;filter:saturate(.82);margin-top:.35rem}
-.papers{list-style:none;margin:0;padding:0}
-.papers li{margin:0 0 1.05rem}
+:root{--gold:#b8923a}
+@media (prefers-color-scheme:dark){:root{--gold:#c9a653}}
+main{position:relative;isolation:isolate}
+#fount{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);z-index:-1;display:block;pointer-events:none}
+.papers{list-style:none;margin:0;padding:0;position:relative}
+.papers::before{content:"";position:absolute;left:7px;top:.75rem;bottom:2.1rem;width:1.5px;background:var(--gold);opacity:.85}
+.papers li{position:relative;margin:0 0 1.05rem;padding-left:2.1rem}
+.papers .ball{position:absolute;left:0;top:.36rem;width:16px;height:16px;border-radius:50%;cursor:default;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 3px var(--bg)}
+.papers .ball.lit{opacity:0}
+.papers .ball.found{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
 .papers a{display:block;font-size:1.06rem;line-height:1.35}
 .papers span{display:block;color:var(--soft);font-size:.82rem;font-family:ui-sans-serif,system-ui,sans-serif;margin-top:.15rem}
+.cmark{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.2em;margin-right:.4em}
 footer{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.2rem;color:var(--soft);font-size:.8rem;font-family:ui-sans-serif,system-ui,sans-serif}
 @media (max-width:480px){html{font-size:17px}h1{font-size:2.3rem}main{padding-top:3rem}.about{grid-template-columns:5.4rem 1fr;gap:1.1rem}}
